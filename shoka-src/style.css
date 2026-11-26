@@ -680,5 +680,6 @@ label.who{display:block}
 
 /* 11冊：案内カードは横6枚で二段に収める（パソコン幅のみ。スマホは横スクロールのまま） */
 @media (min-width:761px){#guide{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:1320px!important}}
+@media (min-width:1200px){#guide{grid-template-columns:repeat(7,minmax(0,1fr))!important;max-width:1400px!important;gap:8px!important}#guide .gcard .q{font-size:17px}}
 .exg{grid-template-columns:repeat(6,1fr)}
 @media (max-width:480px){.exg{grid-template-columns:repeat(4,1fr)}}

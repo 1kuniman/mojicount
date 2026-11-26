@@ -23,6 +23,7 @@ export function luckyFor(book: Book, item?: Item, lead?: Lucky): Lucky[] {
   if (!L.tag || !ord) return [];
   const out: Lucky[] = [];
   if (lead) out.push(lead);
+  if (item && book.id === "hana") out.push({ n: `${item.label}の花束`, kw: `${item.label} 花束 生花 ギフト`, why: "この頁の花を、そのまま贈りものに。" });
   if (item && book.id === "kaori") {
     const nm = item.label.replace(/（.*/, "");
     out.push({ n: `${nm}の精油`, kw: `${nm} 精油 エッセンシャルオイル`, why: "まずは一本。10mlほどの小瓶から試せます。" });

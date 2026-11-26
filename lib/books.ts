@@ -162,6 +162,23 @@ export const BOOKS: Book[] = [
     ],
     contentFiles: ["kokoro"],
   },
+  {
+    // 占いではない本：伝えたい気持ちから花を選ぶ（本棚アプリの HANA と同じ並び）
+    id: "hana", slug: "hanakotoba", title: "花の書", art: "花言葉・花の選びかた",
+    need: "二つの問い", q: "気持ちを伝える花と花言葉", hubIll: "hana-intro", itemsLabel: "九つの花",
+    items: [
+      { key: "carnation", slug: "carnation", label: "カーネーション", sub: "無垢の愛・感謝・温かい心", ill: "hana-carnation" },
+      { key: "kasumiso", slug: "kasumiso", label: "カスミソウ", sub: "感謝・幸福・清らかな心", ill: "hana-kasumiso" },
+      { key: "lisianthus", slug: "lisianthus", label: "トルコキキョウ", sub: "感謝・優美・希望", ill: "hana-lisianthus" },
+      { key: "gerbera", slug: "gerbera", label: "ガーベラ", sub: "希望・常に前進", ill: "hana-gerbera" },
+      { key: "sweetpea", slug: "sweetpea", label: "スイートピー", sub: "門出・優しい思い出", ill: "hana-sweetpea" },
+      { key: "lily", slug: "lily", label: "ユリ", sub: "純潔・無垢・祝福", ill: "hana-lily" },
+      { key: "rose", slug: "rose", label: "バラ", sub: "愛・美", ill: "hana-rose" },
+      { key: "tulip", slug: "tulip", label: "チューリップ", sub: "思いやり・博愛", ill: "hana-tulip" },
+      { key: "himawari", slug: "himawari", label: "ひまわり", sub: "あなただけを見つめる・愛慕", ill: "hana-himawari" },
+    ],
+    contentFiles: ["hana"],
+  },
 ];
 
 export const bookBySlug = (slug: string) => BOOKS.find((b) => b.slug === slug);
