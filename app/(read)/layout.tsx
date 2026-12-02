@@ -48,6 +48,7 @@ export default function ReadLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="サイト情報">
             <Link href="/mokuroku/">本の目録</Link>
             <Link href="/2027/">2027年の運勢</Link>
+            <Link href="/denwa-uranai/">はじめての電話占い</Link>
             <Link href="/about/">この書架について</Link>
             <Link href="/privacy/">プライバシーポリシー</Link>
             <Link href="/contact/">お問い合わせ</Link>

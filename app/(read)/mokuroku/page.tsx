@@ -4,6 +4,8 @@ import { BOOKS, bookPath, coverSrc, itemPath, bookContent } from "@/lib/books";
 import { SITE_URL } from "@/lib/site";
 import { Cover, Crumbs, Orn, OpenBook } from "@/components/Parts";
 import { YSecs } from "@/components/Y2027";
+import { DenwaCards } from "@/components/Denwa";
+import { D_PATH } from "@/lib/denwa";
 
 export const metadata: Metadata = {
   title: "本の目録｜十三冊の本と、すべての頁",
@@ -23,6 +25,11 @@ export default function Mokuroku() {
         <p className="chap">年の暦</p>
         <h2><Link href="/2027/" style={{ textDecoration: "none" }}>2027年の運勢</Link></h2>
         <YSecs />
+      </section>
+      <section className="shelf-h">
+        <p className="chap">相談の手引き</p>
+        <h2><Link href={D_PATH} style={{ textDecoration: "none" }}>はじめての電話占い</Link></h2>
+        <DenwaCards />
       </section>
       {BOOKS.map((b) => (
         <section key={b.id} className="shelf-h">

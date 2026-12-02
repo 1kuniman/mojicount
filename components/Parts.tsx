@@ -162,6 +162,9 @@ export function Aff({ note, label, head, place = "aff" }: { note?: string; label
           <img className="px" src={AFF.sub.pixel} width={1} height={1} alt="" />
         </span>
       )}
+      {!place.startsWith("aff-guide") && (
+        <Link className="aff-guide" href="/denwa-uranai/">はじめての方へ：電話占いの使い方と料金 ›</Link>
+      )}
       <small>外部サイト（ココナラ）に移動します・広告</small>
     </aside>
   );

@@ -245,3 +245,24 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .knext dd small{margin-left:.7em;font-size:12.5px;color:var(--rubric)}
 .knext .best dt{color:var(--rubric)}
 @media (max-width:480px){.knext dl>div{flex-direction:column;gap:0}.knext dd{text-align:left}}
+
+/* ---------- 電話占いの手引き：料金の計算 ---------- */
+.dcalc{margin:30px 0 0;padding:18px 20px 14px;border:1px solid rgba(147,49,31,.28);border-radius:4px;background:rgba(255,250,236,.5)}
+.dcalc .chap{margin:0 0 10px;text-align:center}
+.dc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(43,34,28,.1)}
+.dc-row label{font-family:var(--display);font-size:14.5px}
+.dc-row select{font:inherit;padding:4px 8px;border:1px solid rgba(43,34,28,.3);border-radius:3px;background:#fffdf6}
+.dc-min{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}
+.dc-min input{width:min(220px,100%)}
+.dc-min b{min-width:3.4em;text-align:right;font-weight:400;font-family:var(--display)}
+.dc-checks{flex-direction:column;align-items:flex-start;gap:6px}
+.dc-checks label{font-family:inherit;font-size:14px}
+.dc-out{margin:10px 0 0}
+.dc-out>div{display:flex;justify-content:space-between;padding:4px 2px}
+.dc-out dt{color:var(--ink-faint);font-size:14px}
+.dc-out dd{margin:0}
+.dc-out .dc-total{margin-top:4px;padding-top:8px;border-top:1px solid rgba(43,34,28,.2)}
+.dc-out .dc-total dt{color:inherit;font-family:var(--display)}
+.dc-out .dc-total dd{color:var(--rubric);font-size:1.2em;font-family:var(--display)}
+.dc-note{margin:10px 0 0;font-size:13px;color:var(--ink-faint);line-height:1.8}
+.aff-guide{display:block;margin-top:10px;font-size:13px}
