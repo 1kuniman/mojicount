@@ -402,7 +402,7 @@ function luckyItems(seed){const L=LUCKY,ord=L.order[cur];if(!L.tag||!ord||DKEY==
   for(let i=0;out.length<3&&i<30;i++){const p=L.pool[ord[i%ord.length]];const it=p[h(seed+"|"+i)%p.length];if(!out.some(o=>o.n===it.n))out.push(it)}
   return out}
 function luckyPage(){if(shared)return null;const t=new Date();const items=luckyItems(`${cur}|${DKEY}|${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`);if(!items)return null;
-  return{rh:"ラッキーアイテム",type:"page",html:`<div class="pg lucky" data-place="book-lucky"><div class="chap">今夜のしるし</div><h2>ラッキーアイテム</h2><ol class="lk">${items.map((x,i)=>`<li><span class="lkn">${kj(i+1)}</span><a href="${amz(x.kw)}" target="_blank" rel="sponsored noopener"><b>${x.n}</b><span class="lkw">${x.why}</span><span class="lkgo">Amazonで探す ›</span></a></li>`).join("")}</ol></div>`}}
+  return{rh:"ラッキーアイテム",type:"page",html:`<div class="pg lucky" data-place="book-lucky"><div class="chap">今夜のしるし</div><h2>ラッキーアイテム</h2><ol class="lk">${items.map((x,i)=>`<li${i===0?' class="lk1"':""}>${i===0?'<span class="lktop">今夜いちばんの品</span>':""}<span class="lkn">${kj(i+1)}</span><a href="${amz(x.kw)}" target="_blank" rel="sponsored noopener"><b>${x.n}</b><span class="lkw">${x.why}</span><span class="lkgo">Amazonで探す ›</span></a></li>`).join("")}</ol><p class="lknext">品は毎晩0時に入れ替わります。本棚のくじを引くと、今夜の護符も届きます。</p></div>`}}
 const KJN=n=>{const d="〇一二三四五六七八九";if(n<10)return d[n];if(n===10)return"十";return(n<20?"":d[Math.floor(n/10)])+"十"+(n%10?d[n%10]:"")};
 function deepSections(){const D=(typeof DEEP!=="undefined")&&DEEP[cur];if(!D||DKEY==null)return[];
   if(cur!=="tsuki")return D[DKEY]||[];

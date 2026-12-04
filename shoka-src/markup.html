@@ -2,7 +2,7 @@
 <div class="scene" id="shelf">
   <div class="room" id="room"><img src="assets/shelf.webp" alt=""><div class="flick"></div><div id="row"></div></div>
   <div class="bar"><span class="brand">宵の書架</span><span class="tagline">無料・登録なし</span><a class="mokulink" href="/2027/">2027年の運勢</a><a class="mokulink" href="/mokuroku/">本の目録</a><button class="exbtn" id="exbtn" type="button" title="読んだ本の記録"><span>蔵書票</span><b>0</b></button><button class="sndbtn" type="button" aria-pressed="false" title="音のオン・オフ"><i></i><span>音 オフ</span></button></div>
-  <div class="intro"><div class="kick">十三冊の本</div><h1>直感で、一冊を手に取って</h1><p>いま惹かれた本が、今夜のあなたを読み解きます</p><button class="kujibtn" id="kujibtn" type="button"><span class="kj-ic" aria-hidden="true">籤</span><span class="kj-t"><b>迷ったら、今夜のくじを引く</b><small>本が一冊と、今日の運勢がでます</small></span></button></div>
+  <div class="intro"><div class="kick">十三冊の本</div><h1>直感で、一冊を手に取って</h1><p>いま惹かれた本が、今夜のあなたを読み解きます</p><button class="kujibtn" id="kujibtn" type="button"><span class="kj-ic" aria-hidden="true">籤</span><span class="kj-t"><b>迷ったら、今夜のくじを引く</b><small>本が一冊と、今日の運勢と、今夜の護符がでます</small></span></button><button class="gofutag gofubtn" id="gofubtn" type="button" data-from="shelf" hidden></button></div>
   <div id="guide" role="list"><div class="step">いま知りたいことは？</div></div>
 </div>
 
@@ -28,6 +28,7 @@
 <div id="sndpanel" hidden><label for="sndvol">音量</label><input type="range" id="sndvol" min="0" max="100" value="60"><small>もう一度ボタンを押すと、すべての音を止めます</small></div>
 <div id="sndhint" hidden>♪ 音を出すには、ここを押してください<br><small>ページをめくる音と、くじの音。初めはオフです</small></div>
 <div id="exlibris" hidden><div class="exin" role="dialog" aria-label="蔵書票"></div></div>
+<div id="gofu" hidden><div class="gfin" role="dialog" aria-label="今夜の護符"></div></div>
 <div id="toast" hidden role="status"></div>
 <div class="vignette"></div>
 <canvas class="layer" id="dust"></canvas>

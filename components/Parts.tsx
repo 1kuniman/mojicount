@@ -178,7 +178,8 @@ export function LuckyItems({ book, item, lead, title }: { book: Book; item?: Ite
       <p className="chap">{title ?? `${item ? `${item.label}の` : ""}ラッキーアイテム`}</p>
       <ol>
         {items.map((x, i) => (
-          <li key={x.n}>
+          <li key={x.n} className={i === 0 ? "top" : undefined}>
+            {i === 0 && <span className="tag">いちばんの品</span>}
             <span className="n">{"一二三"[i]}</span>
             <a href={amz(x.kw)} target="_blank" rel="sponsored noopener">
               <b>{x.n}</b>
@@ -189,6 +190,10 @@ export function LuckyItems({ book, item, lead, title }: { book: Book; item?: Ite
         ))}
       </ol>
       <small>PR・Amazonの検索結果に移動します</small>
+      <Link className="gofu-link" href="/">
+        <span className="gs">護</span>
+        <span>毎晩0時、本棚のくじで<b>今夜の護符</b>が届きます ›</span>
+      </Link>
     </section>
   );
 }

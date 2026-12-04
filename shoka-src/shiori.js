@@ -37,7 +37,7 @@ function exRender(){if(!exPanel)return;const n=doneCount(),all=ORDER.length;
 <div class="exg">${rows}</div>
 <p class="exv">書架にかよった日　通算 <b>${VISIT.total}</b> 日${VISIT.n>1?`・<b>${VISIT.n}</b> 日つづけて`:""}</p>
 <p class="exn">${n>=all?"すべての本に栞がはさまりました。くじは毎日引き直せます。また明日、書架でお待ちしています。":next?`つぎは『${BOOKS[next].title}』はいかがですか。まだ読んでいない本を押すと、その本を手に取ります。`:""}</p>
-<p class="exf">この記録は、いまお使いの端末の中にだけ残ります。</p>`}
+${typeof gofuChoHTML==="function"?gofuChoHTML():""}<p class="exf">この記録は、いまお使いの端末の中にだけ残ります。</p>`}
 function exOpen(){if(!exPanel)return;exRender();exPanel.hidden=false;sGa("exlibris_open",{count:String(doneCount())})}
 function exClose(){if(exPanel)exPanel.hidden=true}
 if(exBtn)exBtn.addEventListener("click",e=>{e.stopPropagation();if(typeof busy!=="undefined"&&busy)return;exOpen()});

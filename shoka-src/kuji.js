@@ -50,17 +50,17 @@ function kujiHTML(q){const R=KUJI_RANKS[q.ri],B=BOOKS[q.id];
   return`<div class="pg omi ${R.cls}"><div class="chap">今夜のくじ</div><div class="omino">第${kj(q.no)}番</div>
 <div class="omirank"><span>${R.r}</span></div><p class="omisou">${R.sou[q.s]}</p>
 <dl class="omil"><div><dt>願い事</dt><dd>${R.negai[q.n]}</dd></div><div><dt>恋愛</dt><dd>${R.koi[q.k]}</dd></div><div><dt>仕事</dt><dd>${R.shigoto[q.g]}</dd></div><div><dt>待ち人</dt><dd>${R.machi[q.m]}</dd></div></dl>
-${(()=>{const t=new Date();const it=(typeof luckyItemsFor==="function")&&luckyItemsFor(q.id,`${q.id}|kuji|${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`);return it&&it[0]?`<p class="omilk" data-place="omikuji"><span>ラッキーアイテム</span><a href="${amz(it[0].kw)}" target="_blank" rel="sponsored noopener">${it[0].n} ›</a></p>`:""})()}<p class="omibook">今夜あなたを呼んだのは<b>${B.title}</b>。次の頁から、続きを読み解きます。</p></div>`}
+${(typeof gofuTagHTML==="function"&&GOFU_READY)?gofuTagHTML():""}<p class="omibook">今夜あなたを呼んだのは<b>${B.title}</b>。次の頁から、続きを読み解きます。</p></div>`}
 
 /* shelf: the roulette that picks tonight's book */
 let kujiOn=false;
 const kujiBtn=document.getElementById("kujibtn");
 function kujiLabel(){if(!kujiBtn)return;const done=!!(KUJI&&KUJI.d===kujiToday());kujiBtn.classList.toggle("done",done);kujiBtn.querySelector(".kj-ic").textContent=done?"本":"籤";
   kujiBtn.querySelector("b").textContent=done?`本日の一冊　${BOOKS[KUJI.id].title}`:"迷ったら、今夜のくじを引く";
-  kujiBtn.querySelector("small").textContent=done?`${KUJI_RANKS[KUJI.ri].r}・押すとこの本がひらきます・毎日0時に新しいくじ`:"本が一冊と、今日の運勢がでます・毎日0時に引き直せます"}
+  kujiBtn.querySelector("small").textContent=done?`${KUJI_RANKS[KUJI.ri].r}・押すとこの本がひらきます・毎日0時に新しいくじ`:"本が一冊と、今日の運勢と、今夜の護符がでます・毎日0時に引き直せます"}
 function kujiOpen(id){choose(id)}
 if(kujiBtn){kujiLabel();kujiBtn.addEventListener("click",e=>{e.stopPropagation();if(busy||kujiOn||shelf.classList.contains("off"))return;
-  if(KUJI&&KUJI.d===kujiToday()){kujiOpen(KUJI.id);return}const q=kujiDraw();kujiLabel();
+  if(KUJI&&KUJI.d===kujiToday()){kujiOpen(KUJI.id);return}const q=kujiDraw();kujiLabel();if(typeof gofuPaint==="function")gofuPaint();
   const ids=[...rowEl.querySelectorAll(".bk3")].map(b=>b.dataset.book);const end=ids.indexOf(q.id);
   if(reduced||end<0){kujiOpen(q.id);return}
   kujiOn=true;shelf.classList.add("kuji");kujiBtn.disabled=true;if(typeof spinStart==="function")spinStart();
