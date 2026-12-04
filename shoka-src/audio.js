@@ -8,7 +8,7 @@ const BGM_SRC="/assets/audio/bgm.mp3";
 const sndEls={};let bgm=null,bgmOk=null,spinLoop=null;
 function sndEl(k){if(!sndEls[k]){const a=new Audio(SFX[k]);a.preload="auto";sndEls[k]=a}return sndEls[k]}
 /* 効果音：同じ音が重なっても鳴るように、都度複製 */
-function sfx(k){if(!SND.on)return;try{const a=sndEl(k).cloneNode();a.volume=Math.min(1,SND.vol);a.play().catch(()=>{})}catch(e){}}
+function sfx(k){if(!SND.on)return;if(!document.hidden&&(!bgm||bgm.paused))bgmStart();try{const a=sndEl(k).cloneNode();a.volume=Math.min(1,SND.vol);a.play().catch(()=>{})}catch(e){}}
 function spinStart(){if(!SND.on)return;spinStop();try{spinLoop=sndEl("spin").cloneNode();spinLoop.loop=true;spinLoop.volume=Math.min(1,SND.vol*.8);spinLoop.play().catch(()=>{})}catch(e){}}
 function spinStop(){if(spinLoop){try{spinLoop.pause()}catch(e){}spinLoop=null}}
 /* BGM：ファイルがあるときだけ。置き場所は assets/audio/bgm.mp3 */
@@ -32,6 +32,9 @@ if(sndPanel){sndPanel.addEventListener("click",e=>e.stopPropagation());addEventL
 /* 初めての人への案内：音のボタンのそばに一度だけ */
 if(sndHint&&!SND.hinted&&!SND.on){const b=sndBtns.find(x=>x.closest("#shelf"))||sndBtns[0];if(b){const r=b.getBoundingClientRect();sndHint.hidden=false;sndHint.style.top=(r.bottom+8)+"px";const w=sndHint.offsetWidth;sndHint.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px";
   setTimeout(()=>{sndHint.hidden=true},12000)}}
+/* 前に音をオンにしたまま閉じた人：ブラウザは操作の前に音を流させないので、最初のクリックやキー操作でBGMを始める */
+function bgmResume(){if(!SND.on)return;if(!bgm||bgm.paused)bgmStart()}
+["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,bgmResume,{passive:true,capture:true}));
 /* タブを離れたらBGMを止め、戻ったら再開 */
 document.addEventListener("visibilitychange",()=>{if(document.hidden)bgmStop();else if(SND.on)bgmStart()});
 sndRender();
