@@ -54,6 +54,14 @@ export function YSecs({ except }: { except?: string }) {
           </Link>
         </li>
       ))}
+      {except !== "ranking" && (
+        <li>
+          <Link href="/2027/ranking/">
+            <b>2027年の運勢ランキング</b>
+            <small>九星・12星座・干支の順位と、あなたの順位</small>
+          </Link>
+        </li>
+      )}
       {except !== "kichijitsu" && (
         <li>
           <Link href="/2027/kichijitsu/">

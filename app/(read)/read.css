@@ -276,3 +276,44 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .lucky .gofu-link .gs{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:var(--display);color:#3a1608;background:radial-gradient(circle at 35% 30%,#f6dc95,#c08a2c)}
 .lucky .gofu-link b{display:inline;font-size:1em;letter-spacing:0;font-weight:400;color:#f3dc9a;margin:0 .2em}
 .lucky .gofu-link:hover{filter:brightness(1.1)}
+
+/* ---------- 2027年の運勢ランキング ---------- */
+.rank{margin:40px 0 0;scroll-margin-top:70px}
+.rank h2{text-align:center}
+.rank ol{list-style:none;margin:14px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:56px 1fr;gap:0 12px;align-items:start;padding:12px 6px;border-top:1px solid rgba(43,34,28,.14);border-radius:4px;transition:background .3s}
+.rank li:first-child{border-top:0}
+.rank .rk{display:flex;flex-direction:column;align-items:center;line-height:1}
+.rank .rk b{font-family:var(--display);font-weight:400;font-size:28px;color:var(--ink)}
+.rank .rk small{margin-top:3px;font-size:10.5px;color:var(--ink-faint);white-space:nowrap}
+.rank li a{display:block;color:inherit;text-decoration:none}
+.rank li a>b{display:block;font-family:var(--display);font-weight:400;font-size:1.08em;letter-spacing:.04em}
+.rank .why{display:block;margin:2px 0 3px;font-size:.88em;line-height:1.7;color:var(--ink-soft)}
+.rank .go{font-size:.82em;color:var(--rubric);border-bottom:1px solid currentColor}
+.rank li.top .rk b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;color:#fffaf0;background:radial-gradient(circle at 35% 30%,#e8c870,#8a5f17)}
+.rank li.r2 .rk b{background:radial-gradient(circle at 35% 30%,#eef0f3,#8b919c)}
+.rank li.r3 .rk b{background:radial-gradient(circle at 35% 30%,#e0a070,#8a4a20)}
+.rank li.you{background:rgba(232,200,112,.28);box-shadow:inset 0 0 0 1px rgba(181,134,42,.7)}
+.rank li.you a>b::after{content:"あなた";margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--rubric);color:#fffaf0;font-size:11px;letter-spacing:.1em;vertical-align:2px}
+.rank-nav{display:flex;justify-content:center;gap:10px;margin:22px 0 0}
+.rank-nav a{padding:6px 16px;border-radius:999px;border:1px solid rgba(43,34,28,.3);color:var(--ink);text-decoration:none;font-size:14px}
+.rankme{margin:26px 0 0;padding:16px 18px 14px;border:1px solid rgba(181,134,42,.6);border-radius:4px;background:linear-gradient(180deg,rgba(255,241,192,.45),rgba(255,250,236,.4));text-align:center}
+.rankme .chap{margin:0 0 8px}
+.rankme ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.rankme li a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:4px;background:rgba(255,250,236,.7);color:inherit;text-decoration:none}
+.rankme li small{font-size:11px;letter-spacing:.2em;color:var(--ink-faint)}
+.rankme li b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;color:var(--rubric)}
+.rankme li b i{font-style:normal;font-size:13px;margin-left:2px}
+.rankme li span{font-size:12px;line-height:1.5}
+.rm-note{margin:10px 0 0;font-size:12px;color:var(--ink-faint)}
+.rm-note button{margin-left:8px;padding:0;border:0;background:none;color:var(--rubric);font:inherit;text-decoration:underline;cursor:pointer}
+.rm-form p{margin:0 0 10px;font-size:13.5px;line-height:1.8}
+.rm-sel{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.rm-sel select{font:inherit;font-size:15px;padding:5px 6px;border:1px solid rgba(43,34,28,.3);border-radius:3px;background:#fffdf6}
+.rm-sel button{padding:6px 16px;border:0;border-radius:999px;background:var(--ink);color:#f3e6c8;font:inherit;font-size:14px;cursor:pointer}
+.rankbadge{margin:14px 0 0;text-align:center}
+.rankbadge a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(255,241,192,.7),rgba(232,200,112,.3));box-shadow:inset 0 0 0 1px rgba(181,134,42,.6);color:var(--ink);text-decoration:none}
+.rankbadge .rb-l{font-size:11.5px;letter-spacing:.15em;color:var(--ink-faint)}
+.rankbadge .rb-n{font-family:var(--display);font-size:15px}
+.rankbadge .rb-n b{font-weight:400;font-size:1.5em;color:var(--rubric);margin:0 1px}
+.rankbadge .rb-g{font-size:12px;color:var(--rubric)}

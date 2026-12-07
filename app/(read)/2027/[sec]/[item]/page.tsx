@@ -7,6 +7,7 @@ import { Aff, Body, LuckyItems, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate }
 import { Months, YCards, YLink, YSecs } from "@/components/Y2027";
 import { LEAD_2027 } from "@/lib/lucky";
 import { Mine } from "@/components/Me";
+import { RankBadge } from "@/components/Rank";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -54,6 +55,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       <Plate item={bi} book={b} />
       {it.sub && <p className="badge"><span>{it.sub}</span></p>}
       <Mine kind={s.id === "kyusei" ? "star" : s.id === "seiza" ? "sign" : "eto"} k={s.id === "kyusei" ? it.key : String(i)} />
+      <RankBadge secId={s.id} k={s.id === "kyusei" ? it.key : String(i)} />
       <p className="lead">{d.lead}</p>
       <Body doc={d} />
       <Aff

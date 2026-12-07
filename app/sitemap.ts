@@ -5,6 +5,7 @@ import { SECS, itemDoc, secDoc, secPath, topDoc, yItemPath, Y_PATH } from "@/lib
 import LM from "@/content/lastmod.json";
 import { K_ITEMS, K_PATH, K_PUBLISHED, kPath } from "@/lib/kichi";
 import { D_ITEMS, D_PATH, D_PUBLISHED, dPath } from "@/lib/denwa";
+import { R_PATH, R_PUBLISHED } from "@/lib/rank2027";
 
 export const dynamic = "force-static";
 
@@ -14,18 +15,19 @@ const SIG: Record<string, string> = {
   "tpl:home": "2026-12-04", // 本棚：蔵書票・栞、香りの書、心の書、花の書
   "tpl:item:ki": "2026-11-14", // 見出し下に2027年版へのリンク
   "tpl:item:hoshi": "2026-11-14",
-  "tpl:ysec": "2026-11-22", // 計算機
+  "tpl:ysec": "2026-12-07", // 計算機
   "tpl:book:ki": "2026-11-22",
   "tpl:book:hoshi": "2026-11-22",
   "tpl:book:meguri": "2026-11-22",
-  "tpl:yitem": "2026-11-12", // 結婚・転職に結びつけた案内
+  "tpl:yitem": "2026-12-07", // 結婚・転職に結びつけた案内
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
+  "tpl:rank": R_PUBLISHED, // 2027年の運勢ランキング
   "tpl:denwa": D_PUBLISHED, // はじめての電話占い
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
-  "tpl:y2027": "2026-11-26", // 吉日カレンダーへの入り口
+  "tpl:y2027": "2026-12-07", // 吉日カレンダーへの入り口
 };
 const lm = { ...(LM as Record<string, string>), ...SIG };
 const FALLBACK = "2026-10-31";
@@ -60,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       u(secPath(s), 0.9, latest("tpl:ysec", ...ydoc(s.docKey))),
       ...s.items.filter((it) => itemDoc(s, it)).map((it) => u(yItemPath(s, it), 0.8, latest("tpl:yitem", ...ydoc(`${s.id}:${it.key}`)))),
     ]),
+    u(R_PATH, 0.9, latest("tpl:rank", "y2027-ranking.json:hub")),
     u(K_PATH, 0.9, latest("tpl:kichi", "y2027-kichijitsu.json:hub")),
     ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", `y2027-kichijitsu.json:items.${it.slug}`))),
     u(D_PATH, 0.8, latest("tpl:denwa", "denwa.json:hub")),
