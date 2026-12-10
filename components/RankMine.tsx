@@ -65,6 +65,9 @@ export function RankMine({ rows }: { rows: Record<string, Row[]> }) {
               ) : null;
             })}
           </ul>
+          <a className="rm-share" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`2027年の運勢ランキング、わたしは ${(["kyusei", "seiza", "eto"] as const).map((id) => { const h = hit(id); return h ? `${h.name}${h.rank}位` : ""; }).filter(Boolean).join("・")} でした`)}&url=${encodeURIComponent("https://www.mojimojicount.com/2027/ranking/")}`} target="_blank" rel="noopener" onClick={() => { try { const g = (window as any).gtag; if (typeof g === "function") g("event", "share_click", { place: "rank" }); } catch {} }}>
+            順位をXでシェアする
+          </a>
           <p className="rm-note">
             {b!.y}年{b!.m}月{b!.d}日生まれとして表示しています。
             <button type="button" onClick={() => { try { localStorage.removeItem(KEY); window.dispatchEvent(new Event(EVT)); } catch {} }}>

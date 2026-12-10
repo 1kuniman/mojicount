@@ -52,6 +52,9 @@ export function KippoMine({ rows }: { rows: K[] }) {
           <p className="kpme-dir">{k.kichi.length ? k.kichi.join("・") : "年の吉方位はありません"}</p>
           {k.hiwa.length > 0 && <p className="kpme-sub">流派によっては {k.hiwa.join("・")} も吉</p>}
           <p className="kpme-sub">避けたい方位：{k.kyo.map((x) => x.d).join("・")}</p>
+          <a className="rm-share" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${k.name}の2027年の吉方位は ${k.kichi.length ? k.kichi.join("・") : "なし"} でした`)}&url=${encodeURIComponent("https://www.mojimojicount.com/2027/kippoui/")}`} target="_blank" rel="noopener" onClick={() => { try { const g = (window as any).gtag; if (typeof g === "function") g("event", "share_click", { place: "kippo" }); } catch {} }}>
+            吉方位をXでシェアする
+          </a>
           <p className="rm-note">
             {b!.y}年{b!.m}月{b!.d}日生まれとして表示しています。
             <button type="button" onClick={() => { try { localStorage.removeItem(KEY); window.dispatchEvent(new Event(EVT)); } catch {} }}>生年月日を変える</button>
