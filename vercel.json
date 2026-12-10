@@ -1,11 +1,6 @@
 {
  "redirects": [
   {
-   "source": "/count",
-   "destination": "/",
-   "permanent": true
-  },
-  {
    "source": "/convert",
    "destination": "/",
    "permanent": true
@@ -36,22 +31,12 @@
    "permanent": true
   },
   {
-   "source": "/fancy",
-   "destination": "/",
-   "permanent": true
-  },
-  {
    "source": "/qr",
    "destination": "/",
    "permanent": true
   },
   {
    "source": "/color",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/count/",
    "destination": "/",
    "permanent": true
   },
@@ -82,11 +67,6 @@
   },
   {
    "source": "/password/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/fancy/",
    "destination": "/",
    "permanent": true
   },

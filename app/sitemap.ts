@@ -26,6 +26,7 @@ const SIG: Record<string, string> = {
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
   "tpl:rank": R_PUBLISHED, // 2027年の運勢ランキング
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
+  "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
   "tpl:denwa": D_PUBLISHED, // はじめての電話占い
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
@@ -70,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", `y2027-kichijitsu.json:items.${it.slug}`))),
     u(D_PATH, 0.8, latest("tpl:denwa", "denwa.json:hub")),
     ...D_ITEMS.map((it) => u(dPath(it), 0.6, latest("tpl:denwa", `denwa.json:items.${it.slug}`))),
+    u("/count/", 0.4, latest("tpl:tools")),
+    u("/fancy/", 0.4, latest("tpl:tools")),
     u("/about/", 0.3, latest("tpl:about")),
     u("/privacy/", 0.2, latest("tpl:privacy")),
     u("/contact/", 0.2, latest("tpl:contact")),
