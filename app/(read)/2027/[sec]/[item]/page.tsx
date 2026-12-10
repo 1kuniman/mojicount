@@ -8,6 +8,7 @@ import { Months, YCards, YLink, YSecs } from "@/components/Y2027";
 import { LEAD_2027 } from "@/lib/lucky";
 import { Mine } from "@/components/Me";
 import { RankBadge } from "@/components/Rank";
+import { KippoBadge } from "@/components/Kippo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -56,6 +57,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       {it.sub && <p className="badge"><span>{it.sub}</span></p>}
       <Mine kind={s.id === "kyusei" ? "star" : s.id === "seiza" ? "sign" : "eto"} k={s.id === "kyusei" ? it.key : String(i)} />
       <RankBadge secId={s.id} k={s.id === "kyusei" ? it.key : String(i)} />
+      {s.id === "kyusei" && <KippoBadge star={+it.key} />}
       <p className="lead">{d.lead}</p>
       <Body doc={d} />
       <Aff

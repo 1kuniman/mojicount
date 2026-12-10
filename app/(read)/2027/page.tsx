@@ -35,6 +35,7 @@ export default function Y2027Top() {
         <Aff place="aff-me" head="四つの占いを重ねて、もっと深く読むなら" note="生年月日を伝えて、占い師にあなたの2027年をじかにみてもらう方法もあります。結婚や転職の決めどきを相談する人が多い時期です。" />
       </MyYear>
       <YLink href="/2027/ranking/" label="2027年の運勢ランキング：九星・12星座・干支で、あなたは何位？" />
+      <YLink href="/2027/kippoui/" label="2027年の吉方位と恵方：本命星ごとの早見表" />
       <p className="lead">{d.lead}</p>
       <section className="shelf-h" style={{ marginTop: 28 }}>
         <p className="chap">四つの読みかた</p>

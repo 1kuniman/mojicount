@@ -317,3 +317,40 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .rankbadge .rb-n{font-family:var(--display);font-size:15px}
 .rankbadge .rb-n b{font-weight:400;font-size:1.5em;color:var(--rubric);margin:0 1px}
 .rankbadge .rb-g{font-size:12px;color:var(--rubric)}
+
+/* ---------- 2027年の吉方位と恵方 ---------- */
+.kpme-star{margin:0;font-family:var(--display);font-size:15px;letter-spacing:.12em}
+.kpme-dir{margin:4px 0 2px;font-family:var(--display);font-size:clamp(26px,8vw,34px);color:var(--rubric);letter-spacing:.08em}
+.kpme-sub{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+.ehou{margin:22px 0 0;padding:14px 16px;text-align:center;border-top:1px solid rgba(43,34,28,.15);border-bottom:1px solid rgba(43,34,28,.15)}
+.ehou .chap{margin:0}
+.ehou-d{margin:4px 0 0;font-family:var(--display);font-size:24px;letter-spacing:.1em}
+.ehou-d small{font-size:.55em;color:var(--ink-faint);margin-left:4px}
+.ehou-s{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+.kpboard{margin:26px auto 0;max-width:330px;text-align:center}
+.kpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.kpc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid rgba(43,34,28,.25);border-radius:3px;background:rgba(255,250,236,.6)}
+.kpc small{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.kpc b{font-family:var(--display);font-weight:400;font-size:18px}
+.kpc em{font-style:normal;font-size:10.5px;color:#fffaf0;background:var(--rubric);padding:0 6px;border-radius:999px;margin-top:2px}
+.kpc.kyo{background:rgba(147,49,31,.07)}
+.kpc.mid{background:rgba(232,200,112,.3)}
+.kpboard figcaption{margin-top:6px;font-size:12px;color:var(--ink-faint)}
+.kptable{margin:34px 0 0;scroll-margin-top:70px}
+.kptable h2{text-align:center}
+.kptable ol{list-style:none;margin:12px 0 0;padding:0}
+.kptable li{display:grid;grid-template-columns:7.2em 1fr;gap:2px 12px;padding:10px 6px;border-top:1px solid rgba(43,34,28,.14);border-radius:4px;scroll-margin-top:80px}
+.kptable li:first-child{border-top:0}
+.kpn{grid-row:span 2;font-family:var(--display);font-weight:400;align-self:center}
+.kpk,.kpx{font-size:14.5px}
+.kpk i,.kpx i{display:inline-block;margin-right:8px;padding:0 7px;border-radius:3px;font-style:normal;font-size:11.5px;color:#fffaf0;background:#4f7a3a}
+.kpx i{background:var(--rubric)}
+.kpk small{margin-left:4px;font-size:11.5px;color:var(--ink-faint)}
+.kpx{color:var(--ink-soft)}
+.kptable li.you{background:rgba(232,200,112,.28);box-shadow:inset 0 0 0 1px rgba(181,134,42,.7)}
+.kptable li.you .kpn::after{content:"あなた";display:block;width:fit-content;margin-top:3px;padding:0 7px;border-radius:999px;background:var(--rubric);color:#fffaf0;font-size:10.5px}
+.kpbadge{margin:10px 0 0;text-align:center}
+.kpbadge a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 18px;border-radius:999px;background:rgba(79,122,58,.1);box-shadow:inset 0 0 0 1px rgba(79,122,58,.45);color:var(--ink);text-decoration:none}
+.kpbadge .rb-l{font-size:11.5px;letter-spacing:.15em;color:var(--ink-faint)}
+.kpbadge .rb-n b{font-family:var(--display);font-weight:400;font-size:17px;color:#3f6a2c;letter-spacing:.08em}
+.kpbadge .rb-g{font-size:12px;color:var(--rubric)}

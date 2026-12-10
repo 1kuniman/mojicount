@@ -54,6 +54,14 @@ export function YSecs({ except }: { except?: string }) {
           </Link>
         </li>
       ))}
+      {except !== "kippoui" && (
+        <li>
+          <Link href="/2027/kippoui/">
+            <b>2027年の吉方位と恵方</b>
+            <small>本命星ごとの吉方位・凶方位と、節分の恵方</small>
+          </Link>
+        </li>
+      )}
       {except !== "ranking" && (
         <li>
           <Link href="/2027/ranking/">
