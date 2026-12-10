@@ -270,6 +270,28 @@ export function BirthCalc({ data, kind }: { data: MeData; kind: Kind }) {
   );
 }
 
+/** 帯の右端：今夜の護符（本棚のくじで毎晩0時に届く）。まだ受けとっていなければ光らせて、本棚へ呼ぶ */
+function GofuChip() {
+  const [st, setSt] = useState<{ got: boolean; n: number } | null>(null);
+  useEffect(() => {
+    try {
+      const t = new Date();
+      const today = `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`;
+      const g = JSON.parse(localStorage.getItem("yoi-gofu") || "null");
+      const cho = JSON.parse(localStorage.getItem("yoi-gofucho") || "{}");
+      setSt({ got: !!(g && g.d === today), n: cho && typeof cho === "object" ? Object.keys(cho).length : 0 });
+    } catch {
+      setSt({ got: false, n: 0 });
+    }
+  }, []);
+  if (!st) return null;
+  return (
+    <Link className={`gofuchip${st.got ? "" : " new"}`} href="/" onClick={() => ev("mybar_click", { state: st.got ? "gofu_have" : "gofu_new" })}>
+      {st.got ? `護符帳 ${st.n}` : "今夜のくじと護符"} ›
+    </Link>
+  );
+}
+
 /** 全ページの上に出す細い帯：しおりがあれば自分の頁への近道、なければ入口 */
 export function MyBar({ data }: { data: MeData }) {
   const b = useBirth();
@@ -286,6 +308,7 @@ export function MyBar({ data }: { data: MeData }) {
     return (
       <div className="mybar">
         <Link href="/2027/#me" onClick={() => ev("mybar_click", { state: "empty" })}>誕生日を入れて「わたしの2027年」を読む ›</Link>
+        <GofuChip />
       </div>
     );
   const r = meOf(b, YEAR, NOW_YEAR());
@@ -296,6 +319,7 @@ export function MyBar({ data }: { data: MeData }) {
       {items.map((it) => (
         <Link key={it.href} href={it.href} onClick={() => ev("mybar_click", { state: "item" })}>{it.label.replace(/・.*/, "")}</Link>
       ))}
+      <GofuChip />
     </div>
   );
 }

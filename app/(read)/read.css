@@ -399,3 +399,9 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .tl-bridge .chap{margin:0 0 4px}
 .tl-bridge p{margin:0;line-height:1.9}
 .tl-bridge a{color:var(--rubric);margin:0 .2em}
+
+/* 帯の護符の札 */
+.mybar a.gofuchip{color:#f3dc9a;border-bottom-color:rgba(243,220,154,.5)}
+.mybar a.gofuchip.new{padding:1px 10px;border:1px solid rgba(243,220,154,.6);border-radius:999px;animation:gfglow 2.6s ease-in-out infinite}
+@keyframes gfglow{0%,100%{box-shadow:0 0 0 0 rgba(243,220,154,.0)}50%{box-shadow:0 0 10px 1px rgba(243,220,154,.35)}}
+@media (prefers-reduced-motion:reduce){.mybar a.gofuchip.new{animation:none}}
