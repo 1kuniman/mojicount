@@ -36,6 +36,8 @@ export default function Y2027Top() {
       </MyYear>
       <YLink href="/2027/ranking/" label="2027年の運勢ランキング：九星・12星座・干支で、あなたは何位？" />
       <YLink href="/2027/kippoui/" label="2027年の吉方位と恵方：本命星ごとの早見表" />
+      <YLink href="/2027/lucky-color/" label="2027年のラッキーカラー：あなたの色と財布の色" />
+      <YLink href="/2027/yakudoshi/" label="2027年の厄年早見表：生まれ年で前厄・本厄・後厄がわかる" />
       <p className="lead">{d.lead}</p>
       <section className="shelf-h" style={{ marginTop: 28 }}>
         <p className="chap">四つの読みかた</p>

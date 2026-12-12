@@ -9,6 +9,8 @@ import { LEAD_2027 } from "@/lib/lucky";
 import { Mine } from "@/components/Me";
 import { RankBadge } from "@/components/Rank";
 import { KippoBadge } from "@/components/Kippo";
+import { LcBadge } from "@/components/LColor";
+import { YakuEtoBadge } from "@/components/Yaku";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -58,6 +60,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       <Mine kind={s.id === "kyusei" ? "star" : s.id === "seiza" ? "sign" : "eto"} k={s.id === "kyusei" ? it.key : String(i)} />
       <RankBadge secId={s.id} k={s.id === "kyusei" ? it.key : String(i)} />
       {s.id === "kyusei" && <KippoBadge star={+it.key} />}
+      {s.id === "kyusei" && <LcBadge star={+it.key} />}
       <p className="lead">{d.lead}</p>
       <Body doc={d} />
       <Aff
@@ -71,6 +74,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
               : "結婚や転職の決めどきは、占い師に生年月日からじかにみてもらう方法もあります。"
         }
       />
+      {s.id === "eto" && <YakuEtoBadge eto={it.key} />}
       <Months months={d.months} title={`${name}の2027年、月ごとの過ごし方`} />
       <YLink href={it.evergreen} label={s.id === "eto" ? "九星気学でも、あなたの2027年を読む" : `${name}の性格・恋愛・仕事をくわしく読む`} />
       <OpenBook book={b} label={`${b.title}をひらいて、${s.id === "seiza" ? "あなたの星座" : "あなたの本命星と方位盤"}を読む`} />

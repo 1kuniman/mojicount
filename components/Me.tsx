@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { meOf, validBirth, type Birth, type MeResult } from "@/lib/me";
 import type { MeData, MeItem } from "@/lib/meData";
+import { LC_PATH, cw, lcolor } from "@/lib/lcolor";
+import { YK_PATH, yakuOf } from "@/lib/yaku";
 
 /* 誕生日の「しおり」。この端末の中（localStorage）だけに保存し、サーバーには送らない */
 const KEY = "yoi-me";
@@ -175,6 +177,7 @@ export function MyYear({ data, children }: { data: MeData; children?: ReactNode 
             <Card kind="干支占い" it={eto} read={read.includes(eto.href)} />
             <Card kind="数秘術" it={py} read={read.includes(py.href)} title={`${r.py}・${py.sub}`} sub={py.label} />
           </ol>
+          <MeExtra star={r.star} y={b!.y} />
           <p className="meprog">四つのうち <b>{done}</b> つを読みました。{done === 4 ? "四つを重ねて、共通していた言葉を手帳に書き留めてみてください。" : "違う占いが同じことを言っていたら、そこが今年の要です。"}</p>
           <Caveats r={r} kinds={["star", "sign", "eto"]} />
           <p className="meshare">
@@ -187,6 +190,35 @@ export function MyYear({ data, children }: { data: MeData; children?: ReactNode 
         </>
       )}
     </section>
+  );
+}
+
+/** わたしの2027年の下に：ラッキーカラーと厄年 */
+function MeExtra({ star, y }: { star: number; y: number }) {
+  const k = lcolor(star);
+  const m = yakuOf(y, "m"), f = yakuOf(y, "f");
+  const yk = m && f ? `男性は${m.kind}・女性は${f.kind}` : m ? `男性なら${m.kind}${m.taiyaku && m.kind === "本厄" ? "（大厄）" : ""}` : f ? `女性なら${f.kind}${f.taiyaku && f.kind === "本厄" ? "（大厄）" : ""}` : "男女とも厄年ではありません";
+  return (
+    <ul className="meextra">
+      <li>
+        <Link href={`${LC_PATH}#s${star}`} onClick={() => ev("mybar_click", { to: "lcolor" })}>
+          <small>2027年のラッキーカラー</small>
+          <span className="sw">
+            {k.main.map((c) => (
+              <span key={c.n} className="swc"><i style={{ background: c.hex }} aria-hidden="true" />{c.n}</span>
+            ))}
+          </span>
+          <em>財布は{cw(k.wallet)} ›</em>
+        </Link>
+      </li>
+      <li>
+        <Link href={YK_PATH} onClick={() => ev("mybar_click", { to: "yaku" })}>
+          <small>2027年の厄年</small>
+          <b>{yk}</b>
+          <em>早見表と厄払いの時期 ›</em>
+        </Link>
+      </li>
+    </ul>
   );
 }
 

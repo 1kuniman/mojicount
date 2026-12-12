@@ -6,6 +6,7 @@ import { AFF_NOTE, SITE_URL, SITE_NAME } from "@/lib/site";
 import { YLink } from "@/components/Y2027";
 import { Mine } from "@/components/Me";
 import { KippoBadge } from "@/components/Kippo";
+import { LcBadge } from "@/components/LColor";
 import { Aff, Body, LuckyItems, Crumbs, FaqBlock, ItemCards, JsonLd, OpenBook, Orn, OtherBooks, Plate } from "@/components/Parts";
 
 export const dynamicParams = false;
@@ -52,6 +53,7 @@ export default function ItemPage({ params }: { params: { book: string; item: str
       <Orn />
       {b.id === "ki" && <YLink href={`/2027/kyusei/${it.slug}/`} label={`${it.label}の2027年の運勢（仕事運・結婚・転職）`} />}
       {b.id === "ki" && <KippoBadge star={+it.key} />}
+      {b.id === "ki" && <LcBadge star={+it.key} />}
       {b.id === "hoshi" && <YLink href={`/2027/seiza/${it.slug}/`} label={`${it.label}の2027年の運勢（仕事運・恋愛）`} />}
       <Plate item={it} book={b} />
       {it.sub && <p className="badge"><span>{it.sub}</span></p>}

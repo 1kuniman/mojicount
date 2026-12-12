@@ -54,6 +54,7 @@ export default function KichiItemPage({ params }: { params: { item: string } }) 
       <Body doc={d} />
       <Aff place="aff-2027" head={it.affHead} note={it.affNote} />
       <YLink href={`${K_PATH}#calendar`} label="2027年の吉日を、月ごとのカレンダーで見る" />
+      {(it.slug === "saifu" || it.slug === "takarakuji") && <YLink href="/2027/lucky-color/" label="財布の色は、2027年のラッキーカラーで：本命星ごとの色" />}
       <FaqBlock faq={d.faq} />
       {!shop && <KichiItems items={it.lucky} title="吉日に合わせて新調するなら" />}
       <nav className="pn" aria-label="前後の項目">

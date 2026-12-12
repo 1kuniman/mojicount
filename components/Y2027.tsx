@@ -78,6 +78,22 @@ export function YSecs({ except }: { except?: string }) {
           </Link>
         </li>
       )}
+      {except !== "yakudoshi" && (
+        <li>
+          <Link href="/2027/yakudoshi/">
+            <b>2027年の厄年早見表</b>
+            <small>男女別の前厄・本厄・後厄と、厄払いの時期</small>
+          </Link>
+        </li>
+      )}
+      {except !== "lucky-color" && (
+        <li>
+          <Link href="/2027/lucky-color/">
+            <b>2027年のラッキーカラー</b>
+            <small>本命星ごとの色と、2027年の財布の色</small>
+          </Link>
+        </li>
+      )}
     </ul>
   );
 }

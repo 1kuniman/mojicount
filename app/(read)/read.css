@@ -406,3 +406,80 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 @keyframes gfglow{0%,100%{box-shadow:0 0 0 0 rgba(243,220,154,.0)}50%{box-shadow:0 0 10px 1px rgba(243,220,154,.35)}}
 @media (prefers-reduced-motion:reduce){.mybar a.gofuchip.new{animation:none}}
 .rm-share{display:inline-block;margin:12px 0 0;padding:6px 18px;border-radius:999px;background:#1d1a17;color:#f3e6c8;text-decoration:none;font-size:13px;letter-spacing:.06em}
+
+/* ---------- 2027年の厄年 ---------- */
+.ykme-k{margin:12px 0 4px;font-size:14px;color:var(--ink-soft)}
+.ykme-k b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--ink);margin:0 2px}
+.ykme-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:6px 0 0;padding:0}
+.ykme-r li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:4px;background:rgba(255,250,236,.7)}
+.ykme-r li small{font-size:11px;letter-spacing:.2em;color:var(--ink-faint)}
+.ykme-r li b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.4}
+.ykme-r li span{font-size:11.5px;color:var(--ink-faint)}
+.ykme-r li.yk b{color:#8a5f17}
+.ykme-r li.hon{background:rgba(147,49,31,.09);box-shadow:inset 0 0 0 1px rgba(147,49,31,.35)}
+.ykme-r li.hon b{color:var(--rubric);font-size:20px}
+.ykme-h{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--rubric)}
+.yktable{margin:34px 0 0;scroll-margin-top:70px}
+.yktable h2{text-align:center}
+.yktable table{width:100%;margin-top:10px;border-collapse:collapse;font-size:14.5px}
+.yktable th{font-weight:400;font-size:12px;letter-spacing:.15em;color:var(--ink-faint);border-bottom:1px solid rgba(43,34,28,.25);padding:4px}
+.yktable td{padding:8px 4px;border-bottom:1px solid rgba(43,34,28,.12);text-align:center;line-height:1.5}
+.yktable td small{display:block;font-size:11.5px;color:var(--ink-faint)}
+.yktable td i{display:block;width:fit-content;margin:2px auto 0;padding:0 7px;border-radius:999px;font-style:normal;font-size:10.5px;color:#fffaf0;background:var(--rubric)}
+.yktable tr.hon td:first-child{color:var(--rubric);font-family:var(--display)}
+.yktable tr.you td{background:rgba(232,200,112,.3)}
+.yk-note{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--ink-faint)}
+.happo{margin:30px 0 0;padding:16px 16px 12px;border:1px solid rgba(43,34,28,.18);border-radius:4px;background:rgba(255,250,236,.5)}
+.happo h2{text-align:center;margin-top:2px}
+.happo p{font-size:14px;line-height:1.9}
+.happo ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin:8px 0;padding:0}
+.happo li{padding:3px 10px;border-radius:3px;background:rgba(232,200,112,.25);font-size:14px}
+.happo li small{margin-left:4px;font-size:11px;color:var(--ink-faint)}
+.ykbadge{margin:26px 0 0;padding:12px 14px;border-left:3px solid var(--rubric);background:rgba(147,49,31,.05)}
+.ykbadge .chap{margin:0 0 6px}
+.ykbadge ul{list-style:none;margin:0 0 8px;padding:0;font-size:14px;line-height:1.9}
+.ykbadge li b{font-weight:400;color:var(--rubric);font-family:var(--display)}
+.ykbadge li small{margin-left:6px;font-size:11.5px;color:var(--ink-faint)}
+.ykbadge a{font-size:13px;color:var(--rubric)}
+
+/* ---------- 2027年のラッキーカラー ---------- */
+.sw{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.swc{display:inline-flex;align-items:center;gap:4px;font-size:13.5px}
+.swc i{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(43,34,28,.3)}
+.sw.big{justify-content:center;gap:6px 16px}
+.sw.big .swc{font-size:17px;font-family:var(--display)}
+.sw.big .swc i{width:26px;height:26px}
+.lcme-sw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:8px 0 4px}
+.lcme-sw span{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--display);font-size:17px}
+.lcme-sw i{display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(43,34,28,.3),0 2px 6px rgba(43,34,28,.15)}
+.lcme-w{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px auto 2px;max-width:320px;padding:10px 14px;border-radius:6px;background:linear-gradient(180deg,#3a2414,#24150b);color:#f3e6c8;text-decoration:none;font-size:13px}
+.lcme-w b{font-family:var(--display);font-weight:400;font-size:22px;color:#e8c870;margin:0 4px}
+.lcme-w span{font-size:12.5px;color:#f3e6c8;border-bottom:1px solid rgba(243,230,200,.5)}
+.lc-pr{display:block;margin-top:2px;font-size:11px;color:var(--ink-faint);text-align:center}
+.lcyear{margin:22px 0 0;padding:14px 16px;text-align:center;border-top:1px solid rgba(43,34,28,.15);border-bottom:1px solid rgba(43,34,28,.15)}
+.lcyear .chap{margin:0 0 8px}
+.lcyear p{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--ink-soft);text-align:left}
+.lctable{margin:34px 0 0;scroll-margin-top:70px}
+.lctable h2{text-align:center}
+.lctable ol{list-style:none;margin:12px 0 0;padding:0}
+.lctable>ol>li{display:grid;grid-template-columns:6.4em 1fr;gap:4px 12px;padding:12px 6px;border-top:1px solid rgba(43,34,28,.14);border-radius:4px;scroll-margin-top:80px}
+.lctable>ol>li:first-child{border-top:0}
+.lc-r{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.lc-l{font-size:11.5px;letter-spacing:.1em;color:var(--ink-faint);white-space:nowrap}
+.lc-l small{display:block;font-size:10.5px;letter-spacing:0}
+.lc-it{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
+.lc-it a{display:inline-flex;flex-direction:column;padding:4px 10px;border-radius:4px;background:rgba(255,250,236,.8);box-shadow:inset 0 0 0 1px rgba(181,134,42,.45);color:var(--ink);text-decoration:none;font-size:13px;line-height:1.5}
+.lc-it a span{font-size:11px;color:var(--rubric)}
+.lctable li.you{background:rgba(232,200,112,.28);box-shadow:inset 0 0 0 1px rgba(181,134,42,.7)}
+.lctable li.you .kpn::after{content:"あなた";display:block;width:fit-content;margin-top:3px;padding:0 7px;border-radius:999px;background:var(--rubric);color:#fffaf0;font-size:10.5px}
+.lcbadge{margin:10px 0 0;text-align:center}
+.lcbadge a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 18px;border-radius:999px;background:rgba(107,63,143,.08);box-shadow:inset 0 0 0 1px rgba(107,63,143,.4);color:var(--ink);text-decoration:none}
+.lcbadge .rb-l{font-size:11.5px;letter-spacing:.15em;color:var(--ink-faint)}
+.lcbadge .rb-g{font-size:12px;color:var(--rubric)}
+.meextra{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.meextra a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:10px 8px;border-radius:4px;background:rgba(255,250,236,.75);box-shadow:inset 0 0 0 1px rgba(181,134,42,.45);color:var(--ink);text-decoration:none;text-align:center}
+.meextra small{font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
+.meextra b{font-family:var(--display);font-weight:400;font-size:15px;line-height:1.5}
+.meextra .sw{justify-content:center;gap:2px 8px}
+.meextra em{font-style:normal;font-size:12px;color:var(--rubric)}
+@media (max-width:380px){.meextra{grid-template-columns:1fr}}

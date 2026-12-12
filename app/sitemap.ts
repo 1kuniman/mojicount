@@ -7,6 +7,8 @@ import { K_ITEMS, K_PATH, K_PUBLISHED, kPath } from "@/lib/kichi";
 import { D_ITEMS, D_PATH, D_PUBLISHED, dPath } from "@/lib/denwa";
 import { R_PATH, R_PUBLISHED } from "@/lib/rank2027";
 import { KP_PATH, KP_PUBLISHED } from "@/lib/kippo";
+import { YK_PATH, YK_PUBLISHED } from "@/lib/yaku";
+import { LC_PATH, LC_PUBLISHED } from "@/lib/lcolor";
 
 export const dynamic = "force-static";
 
@@ -14,23 +16,25 @@ export const dynamic = "force-static";
    読む人に見える形でページの型を変えた日（SIG・手で更新）のうち、新しいほう */
 const SIG: Record<string, string> = {
   "tpl:home": "2026-12-04", // 本棚：蔵書票・栞、香りの書、心の書、花の書
-  "tpl:item:ki": "2026-12-10", // 見出し下に2027年版へのリンク
+  "tpl:item:ki": "2026-12-12", // 2027年の吉方位・ラッキーカラーの札
   "tpl:item:hoshi": "2026-11-14",
-  "tpl:ysec": "2026-12-10", // 計算機
+  "tpl:ysec": "2026-12-12", // 厄年・ラッキーカラーへの入口
   "tpl:book:ki": "2026-11-22",
   "tpl:book:hoshi": "2026-11-22",
   "tpl:book:meguri": "2026-11-22",
-  "tpl:yitem": "2026-12-10", // 結婚・転職に結びつけた案内
+  "tpl:yitem": "2026-12-12", // ラッキーカラー（九星）・厄年（干支）の札
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
   "tpl:rank": R_PUBLISHED, // 2027年の運勢ランキング
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
+  "tpl:yaku": YK_PUBLISHED, // 2027年の厄年早見表
+  "tpl:lcolor": LC_PUBLISHED, // 2027年のラッキーカラー
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
   "tpl:denwa": D_PUBLISHED, // はじめての電話占い
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
-  "tpl:y2027": "2026-12-10", // 吉日カレンダーへの入り口
+  "tpl:y2027": "2026-12-12", // 厄年・ラッキーカラーへの入り口
 };
 const lm = { ...(LM as Record<string, string>), ...SIG };
 const FALLBACK = "2026-10-31";
@@ -67,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]),
     u(R_PATH, 0.9, latest("tpl:rank", "y2027-ranking.json:hub")),
     u(KP_PATH, 0.9, latest("tpl:kippo", "y2027-kippoui.json:hub")),
+    u(YK_PATH, 0.9, latest("tpl:yaku", "y2027-yakudoshi.json:hub")),
+    u(LC_PATH, 0.9, latest("tpl:lcolor", "y2027-lcolor.json:hub")),
     u(K_PATH, 0.9, latest("tpl:kichi", "y2027-kichijitsu.json:hub")),
     ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", `y2027-kichijitsu.json:items.${it.slug}`))),
     u(D_PATH, 0.8, latest("tpl:denwa", "denwa.json:hub")),
