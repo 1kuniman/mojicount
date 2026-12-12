@@ -11,6 +11,7 @@ import { RankBadge } from "@/components/Rank";
 import { KippoBadge } from "@/components/Kippo";
 import { LcBadge } from "@/components/LColor";
 import { YakuEtoBadge } from "@/components/Yaku";
+import { KonDays } from "@/components/Kon";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -75,6 +76,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
         }
       />
       {s.id === "eto" && <YakuEtoBadge eto={it.key} />}
+      {s.id === "kyusei" && <KonDays name={name} />}
       <Months months={d.months} title={`${name}の2027年、月ごとの過ごし方`} />
       <YLink href={it.evergreen} label={s.id === "eto" ? "九星気学でも、あなたの2027年を読む" : `${name}の性格・恋愛・仕事をくわしく読む`} />
       <OpenBook book={b} label={`${b.title}をひらいて、${s.id === "seiza" ? "あなたの星座" : "あなたの本命星と方位盤"}を読む`} />
