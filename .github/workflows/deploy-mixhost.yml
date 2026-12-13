@@ -1,0 +1,85 @@
+name: Deploy to mixhost
+
+# mixhost への静的サイト配置 (ackovia の deploy-mixhost.yml と同方式)
+# FTP_HOST / FTP_USER / FTP_PASSWORD が未登録の間は何もせず成功で終わる。
+# 登録後は npm ci && npm run build (prebuild 込み) で out/ を作り、FTPS で配置する。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mixhost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FTP secrets
+        id: check
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "FTP secrets are not configured yet. Skipping deploy."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Build static export
+        if: steps.check.outputs.configured == 'true'
+        run: npm run build
+
+      - name: Verify build output
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          ls -la out/
+          test -f out/.htaccess
+          test -f out/.mojicount-site
+          grep -q '^mojicount$' out/.mojicount-site
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          test -f out/404.html
+          test -f out/shoka/app.js
+          test -f out/shoka/shoka.css
+
+      - name: Install lftp
+        if: steps.check.outputs.configured == 'true'
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy to mixhost via FTPS
+        if: steps.check.outputs.configured == 'true'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          # 目印ファイルがある時だけ --delete を有効にする (誤削除防止)
+          DELETE_FLAG=""
+          if lftp -u "$FTP_USER","$FTP_PASSWORD" -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; cat .mojicount-site; bye" "$FTP_HOST" 2>/dev/null | grep -q '^mojicount$'; then
+            echo "Marker file found. Enabling --delete."
+            DELETE_FLAG="--delete"
+          else
+            echo "Marker file not found. Mirror without --delete (first deploy)."
+          fi
+          lftp -u "$FTP_USER","$FTP_PASSWORD" -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; mirror --reverse --verbose $DELETE_FLAG --exclude-glob .well-known/ --exclude-glob cgi-bin/ out/ ./; bye" "$FTP_HOST"
