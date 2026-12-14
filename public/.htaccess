@@ -5,6 +5,12 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# --- プレビューホスト等、本番以外のホスト -> 本番へ301 (/.well-known/ は除外) ---
+RewriteCond %{HTTP_HOST} !^mojimojicount\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.mojimojicount\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://www.mojimojicount.com%{REQUEST_URI} [R=301,L]
+
 # --- HTTPS化 + apex -> www へ301 ---
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^mojimojicount\.com$ [NC]
