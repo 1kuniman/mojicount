@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Analytics } from "@vercel/analytics/react";
 import { GA } from "@/components/GA";
 import { SITE_URL, SITE_NAME, SITE_DESC } from "@/lib/site";
 import { MyBar } from "@/components/Me";
@@ -61,7 +60,6 @@ export default function ReadLayout({ children }: { children: React.ReactNode }) 
           占いの結果は、いまの自分をふり返るための読みものです。大切な判断は、ご自身の考えを大切に。
           <small className="amzn">Amazonのアソシエイトとして、宵の書架は適格販売により収入を得ています。</small>
         </footer>
-        <Analytics />
         <GA />
       </body>
     </html>

@@ -1,0 +1,69 @@
+# mojicount (mojimojicount.com) - mixhost (Apache) 用設定
+# Next.js 静的エクスポート (out/) の配信を前提とする
+# 正規URL: https://www.mojimojicount.com (wwwが正、末尾スラッシュ付き)
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# --- プレビューホスト等、本番以外のホスト -> 本番へ301 (/.well-known/ は除外) ---
+RewriteCond %{HTTP_HOST} !^mojimojicount\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.mojimojicount\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://www.mojimojicount.com%{REQUEST_URI} [R=301,L]
+
+# --- HTTPS化 + apex -> www へ301 ---
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^mojimojicount\.com$ [NC]
+RewriteRule ^ https://www.mojimojicount.com%{REQUEST_URI} [R=301,L]
+
+# --- vercel.json のリダイレクト移植 (18件、すべて / へ301) ---
+# 旧ツール8種 x スラッシュ有無 (16件)
+RewriteRule ^convert$ / [R=301,L]
+RewriteRule ^convert/$ / [R=301,L]
+RewriteRule ^format$ / [R=301,L]
+RewriteRule ^format/$ / [R=301,L]
+RewriteRule ^encode$ / [R=301,L]
+RewriteRule ^encode/$ / [R=301,L]
+RewriteRule ^datasize$ / [R=301,L]
+RewriteRule ^datasize/$ / [R=301,L]
+RewriteRule ^date$ / [R=301,L]
+RewriteRule ^date/$ / [R=301,L]
+RewriteRule ^password$ / [R=301,L]
+RewriteRule ^password/$ / [R=301,L]
+RewriteRule ^qr$ / [R=301,L]
+RewriteRule ^qr/$ / [R=301,L]
+RewriteRule ^color$ / [R=301,L]
+RewriteRule ^color/$ / [R=301,L]
+# /column と /column/* (2件)
+RewriteRule ^column$ / [R=301,L]
+RewriteRule ^column/(.*)$ / [R=301,L]
+
+# --- trailingSlash:true のURL形式を維持 ---
+# 末尾スラッシュなしでディレクトリにアクセスされたらスラッシュ付きへ301
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+# ディレクトリの index.html を配信 (out/<path>/index.html 形式)
+DirectoryIndex index.html
+<IfModule mod_dir.c>
+DirectorySlash On
+</IfModule>
+
+# 404ページ (Next.js が生成する 404.html)
+ErrorDocument 404 /404.html
+
+# --- キャッシュ制御 ---
+<IfModule mod_headers.c>
+# ハッシュ付き静的アセットは長期キャッシュ
+SetEnvIf Request_URI "^/_next/static/" MOJICOUNT_STATIC_ASSET
+Header set Cache-Control "public, max-age=31536000, immutable" env=MOJICOUNT_STATIC_ASSET
+
+# HTMLはキャッシュしない (デプロイを即時反映)
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache, no-store, must-revalidate"
+Header set Pragma "no-cache"
+Header set Expires "0"
+</FilesMatch>
+</IfModule>
