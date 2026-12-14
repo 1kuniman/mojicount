@@ -86,6 +86,14 @@ export function YSecs({ except }: { except?: string }) {
           </Link>
         </li>
       )}
+      {except !== "tenchusatsu" && (
+        <li>
+          <Link href="/2027/tenchusatsu/">
+            <b>2027年の天中殺</b>
+            <small>生年月日で調べる、天中殺の年と月</small>
+          </Link>
+        </li>
+      )}
       {except !== "lucky-color" && (
         <li>
           <Link href="/2027/lucky-color/">

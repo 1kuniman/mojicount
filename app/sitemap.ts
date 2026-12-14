@@ -9,6 +9,7 @@ import { R_PATH, R_PUBLISHED } from "@/lib/rank2027";
 import { KP_PATH, KP_PUBLISHED } from "@/lib/kippo";
 import { YK_PATH, YK_PUBLISHED } from "@/lib/yaku";
 import { LC_PATH, LC_PUBLISHED } from "@/lib/lcolor";
+import { TC_PATH, TC_PUBLISHED } from "@/lib/tenchu";
 
 export const dynamic = "force-static";
 
@@ -18,7 +19,7 @@ const SIG: Record<string, string> = {
   "tpl:home": "2026-12-04", // 本棚：蔵書票・栞、香りの書、心の書、花の書
   "tpl:item:ki": "2026-12-12", // 2027年の吉方位・ラッキーカラーの札
   "tpl:item:hoshi": "2026-11-14",
-  "tpl:ysec": "2026-12-12", // 厄年・ラッキーカラーへの入口
+  "tpl:ysec": "2026-12-15", // 天中殺への入口
   "tpl:book:ki": "2026-11-22",
   "tpl:book:hoshi": "2026-11-22",
   "tpl:book:meguri": "2026-11-22",
@@ -28,13 +29,14 @@ const SIG: Record<string, string> = {
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
   "tpl:rank": R_PUBLISHED, // 2027年の運勢ランキング
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
-  "tpl:yaku": YK_PUBLISHED, // 2027年の厄年早見表
+  "tpl:yaku": "2026-12-15", // 2027年の厄年早見表（天中殺へのリンク）
   "tpl:lcolor": LC_PUBLISHED, // 2027年のラッキーカラー
+  "tpl:tenchu": TC_PUBLISHED, // 2027年の天中殺
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
   "tpl:denwa": D_PUBLISHED, // はじめての電話占い
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
-  "tpl:y2027": "2026-12-12", // 厄年・ラッキーカラーへの入り口
+  "tpl:y2027": "2026-12-15", // 天中殺への入り口
 };
 const lm = { ...(LM as Record<string, string>), ...SIG };
 const FALLBACK = "2026-10-31";
@@ -73,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u(KP_PATH, 0.9, latest("tpl:kippo", "y2027-kippoui.json:hub")),
     u(YK_PATH, 0.9, latest("tpl:yaku", "y2027-yakudoshi.json:hub")),
     u(LC_PATH, 0.9, latest("tpl:lcolor", "y2027-lcolor.json:hub")),
+    u(TC_PATH, 0.9, latest("tpl:tenchu", "y2027-tenchu.json:hub")),
     u(K_PATH, 0.9, latest("tpl:kichi", "y2027-kichijitsu.json:hub")),
     ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", `y2027-kichijitsu.json:items.${it.slug}`))),
     u(D_PATH, 0.8, latest("tpl:denwa", "denwa.json:hub")),

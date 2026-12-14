@@ -41,6 +41,7 @@ export default function YakuPage() {
       <FaqBlock faq={d.faq} />
       <YLink href="/2027/kichijitsu/" label="厄払いの日取りは2027年の吉日カレンダーで：天赦日・一粒万倍日" />
       <YLink href="/2027/lucky-color/" label="2027年のラッキーカラー：本命星ごとの色と財布の色" />
+      <YLink href="/2027/tenchusatsu/" label="2027年の天中殺：午未天中殺の二年目。生年月日で調べる" />
       <section className="shelf-h">
         <p className="chap">2027年の運勢</p>
         <h2>占いごとに一年を読む</h2>

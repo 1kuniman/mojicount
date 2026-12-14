@@ -476,7 +476,7 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .lcbadge a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 18px;border-radius:999px;background:rgba(107,63,143,.08);box-shadow:inset 0 0 0 1px rgba(107,63,143,.4);color:var(--ink);text-decoration:none}
 .lcbadge .rb-l{font-size:11.5px;letter-spacing:.15em;color:var(--ink-faint)}
 .lcbadge .rb-g{font-size:12px;color:var(--rubric)}
-.meextra{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.meextra{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;margin:12px 0 0;padding:0}
 .meextra a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:10px 8px;border-radius:4px;background:rgba(255,250,236,.75);box-shadow:inset 0 0 0 1px rgba(181,134,42,.45);color:var(--ink);text-decoration:none;text-align:center}
 .meextra small{font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
 .meextra b{font-family:var(--display);font-weight:400;font-size:15px;line-height:1.5}
@@ -491,3 +491,23 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .kondays li small{display:block;font-family:inherit;font-size:10.5px;color:var(--rubric)}
 .kondays .kd-n{font-size:12px;color:var(--ink-faint)}
 .kondays a{display:inline-block;margin-top:6px;font-size:13px;color:var(--rubric)}
+
+/* ---------- 2027年の天中殺 ---------- */
+.tcme-k{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)}
+.tcme-k b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink);margin-left:6px}
+.tcme-tag{margin:4px 0 6px;font-size:14px}
+.tcme-tag b{font-family:var(--display);font-weight:400;font-size:19px;margin-left:4px;color:#8a5f17}
+.tcme-tag.now b{color:var(--rubric)}
+.tcme-l{margin:4px 0 0;font-size:13.5px;line-height:1.8;text-align:left}
+.tctable{margin:34px 0 0;scroll-margin-top:70px}
+.tctable h2{text-align:center}
+.tctable ol{list-style:none;margin:12px 0 0;padding:0}
+.tctable li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 8px;border-top:1px solid rgba(43,34,28,.14);border-radius:4px;scroll-margin-top:80px}
+.tctable li:first-child{border-top:0}
+.tctable li b{font-family:var(--display);font-weight:400;font-size:17px}
+.tc-tag{font-size:11.5px;padding:0 8px;border-radius:999px;background:rgba(43,34,28,.08);color:var(--ink-soft)}
+.tctable li.now .tc-tag{background:var(--rubric);color:#fffaf0}
+.tc-l{flex-basis:100%;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.tctable li.you{background:rgba(232,200,112,.28);box-shadow:inset 0 0 0 1px rgba(181,134,42,.7)}
+.tctable li.you b::after{content:"あなた";margin-left:8px;padding:0 7px;border-radius:999px;background:var(--rubric);color:#fffaf0;font-family:var(--body,inherit);font-size:10.5px;vertical-align:2px}
+.tcme-day{color:var(--rubric)}
