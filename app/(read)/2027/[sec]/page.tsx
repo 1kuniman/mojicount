@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BOOKS, itemPath } from "@/lib/books";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ETO, SECS, bookOf, kiYearPalace, palaceTheme, secBySlug, secDoc, secPath, yItemPath, Y_PATH, Y_UPDATED, yOg } from "@/lib/y2027";
-import { Aff, Body, LuckyItems, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate } from "@/components/Parts";
+import { Aff, AffTop, Body, LuckyItems, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate } from "@/components/Parts";
 import { YCards, YSecs } from "@/components/Y2027";
 import { LEAD_2027 } from "@/lib/lucky";
 import { BirthCalc } from "@/components/Me";
@@ -48,6 +48,7 @@ export default function YSecPage({ params }: { params: { sec: string } }) {
       <Plate book={b} />
       <p className="lead">{d.lead}</p>
       <BirthCalc data={meData()} kind={CALC[s.id]} />
+      <AffTop place="aff-2027sec-top" head={`${s.short}で読んだ2027年の決めどきを、占い師に生年月日からじかにみてもらう`} />
       {s.id === "kyusei" && (
         <section className="shelf-h" style={{ marginTop: 28 }}>
           <p className="chap">2027年の年盤</p>

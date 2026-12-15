@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { topDoc, Y_PATH, Y_UPDATED, yOg } from "@/lib/y2027";
-import { Body, Crumbs, FaqBlock, JsonLd, Orn, Aff } from "@/components/Parts";
+import { Body, Crumbs, FaqBlock, JsonLd, Orn, Aff, AffTop } from "@/components/Parts";
 import { YLink, YSecs } from "@/components/Y2027";
 import { MyYear } from "@/components/Me";
 import { meData } from "@/lib/meData";
@@ -45,6 +45,7 @@ export default function Y2027Top() {
         <h2>どの占いで、2027年を読みますか</h2>
         <YSecs />
       </section>
+      <AffTop place="aff-2027hub-top" head="2027年の結婚・仕事・引っ越しの決めどきを、生年月日からじかにみてもらう" />
       <Body doc={d} />
       <FaqBlock faq={d.faq} />
       <Aff place="aff-2027hub" />
