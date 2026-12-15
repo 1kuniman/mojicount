@@ -23,7 +23,7 @@ const SIG: Record<string, string> = {
   "tpl:book:ki": "2026-11-22",
   "tpl:book:hoshi": "2026-11-22",
   "tpl:book:meguri": "2026-11-22",
-  "tpl:yitem": "2026-12-12", // ラッキーカラー（九星）・厄年（干支）の札
+  "tpl:yitem": "2026-12-15", // 記事の頭に電話占いの短い案内・クーポンの一行
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
@@ -33,7 +33,7 @@ const SIG: Record<string, string> = {
   "tpl:lcolor": LC_PUBLISHED, // 2027年のラッキーカラー
   "tpl:tenchu": TC_PUBLISHED, // 2027年の天中殺
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
-  "tpl:denwa": D_PUBLISHED, // はじめての電話占い
+  "tpl:denwa": "2026-12-15", // クーポン対象を明記
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
   "tpl:y2027": "2026-12-15", // 天中殺への入り口

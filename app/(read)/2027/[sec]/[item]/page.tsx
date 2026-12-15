@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { SECS, bookOf, itemDoc, secBySlug, secPath, yItemPath, Y_PATH, Y_UPDATED, yOg } from "@/lib/y2027";
-import { Aff, Body, LuckyItems, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate } from "@/components/Parts";
+import { Aff, AffTop, Body, LuckyItems, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate } from "@/components/Parts";
 import { Months, YCards, YLink, YSecs } from "@/components/Y2027";
 import { LEAD_2027 } from "@/lib/lucky";
 import { Mine } from "@/components/Me";
@@ -63,6 +63,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       {s.id === "kyusei" && <KippoBadge star={+it.key} />}
       {s.id === "kyusei" && <LcBadge star={+it.key} />}
       <p className="lead">{d.lead}</p>
+      <AffTop place="aff-2027-top" head={`${name}の2027年の結婚・仕事の決めどきを、生年月日からじかにみてもらう`} />
       <Body doc={d} />
       <Aff
         place="aff-2027"

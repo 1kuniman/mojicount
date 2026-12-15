@@ -156,6 +156,7 @@ export function Aff({ note, label, head, place = "aff" }: { note?: string; label
       <p>{note ?? AFF.note}</p>
       <a href={AFF.url} rel="sponsored noopener" target="_blank">{label ?? AFF.label}</a>
       <img className="px" src={AFF.pixel} width={1} height={1} alt="" />
+      <p className="aff-cp">はじめての方は、新規登録で<b>3,000円分の無料クーポン</b></p>
       {AFF.sub && (
         <span className="aff-sub">
           <a href={AFF.sub.url} rel="sponsored noopener" target="_blank">{AFF.sub.label}</a>
@@ -166,6 +167,20 @@ export function Aff({ note, label, head, place = "aff" }: { note?: string; label
         <Link className="aff-guide" href="/denwa-uranai/">はじめての方へ：電話占いの使い方と料金 ›</Link>
       )}
       <small>外部サイト（ココナラ）に移動します・広告</small>
+    </aside>
+  );
+}
+
+/** 記事の頭に置く、短い案内（本文の終わりまで読まない人にも届くように） */
+export function AffTop({ head, place = "aff-top" }: { head: string; place?: string }) {
+  if (!AFF.url) return null;
+  return (
+    <aside className="afftop" data-place={place}>
+      <small className="pr">PR</small>
+      <p className="aft-h">{head}</p>
+      <a href={AFF.url} rel="sponsored noopener" target="_blank">ココナラ電話占いで、いま話せる占い師を見る</a>
+      <img className="px" src={AFF.pixel} width={1} height={1} alt="" />
+      <p className="aff-cp">新規登録で<b>3,000円分の無料クーポン</b>・登録は無料</p>
     </aside>
   );
 }
