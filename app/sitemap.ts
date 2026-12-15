@@ -27,13 +27,13 @@ const SIG: Record<string, string> = {
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
-  "tpl:rank": R_PUBLISHED, // 2027年の運勢ランキング
+  "tpl:rank": "2026-12-16", // 冒頭に短い案内
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
   "tpl:yaku": "2026-12-15", // 2027年の厄年早見表（天中殺へのリンク）
   "tpl:lcolor": LC_PUBLISHED, // 2027年のラッキーカラー
   "tpl:tenchu": TC_PUBLISHED, // 2027年の天中殺
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
-  "tpl:denwa": "2026-12-15", // クーポン対象を明記
+  "tpl:denwa": "2026-12-16", // ほかの選択肢（デスティニー）
   "tpl:item": "2026-12-04", // ラッキーアイテムの一つめを特別に・護符への誘い
   "tpl:book": "2026-12-04",
   "tpl:y2027": "2026-12-15", // 天中殺への入り口

@@ -4,6 +4,7 @@ import { D_CHECKED, D_PATH, D_PUBLISHED, dHub } from "@/lib/denwa";
 import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { DenwaCards } from "@/components/Denwa";
 import { DenwaCalc } from "@/components/DenwaCalc";
+import { DenwaAlt } from "@/components/DenwaAlt";
 
 const d = dHub();
 const url = SITE_URL + D_PATH;
@@ -32,6 +33,7 @@ export default function DenwaHub() {
       </section>
       <Body doc={d} />
       <DenwaCalc />
+      <DenwaAlt />
       <Aff place="aff-guide" head="準備ができたら、話を聞いてもらう" note="聞きたいことをメモにまとめたら、ココナラ電話占いで、いま待機している占い師を探してみてください。" />
       <FaqBlock faq={d.faq} />
       <p className="note">この頁には広告が含まれます。料金や特典は{D_CHECKED}に確認したもので、変わることがあります。</p>

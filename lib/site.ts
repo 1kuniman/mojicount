@@ -23,6 +23,14 @@ export const AFF = {
   },
 };
 
+/** 電話占いデスティニー（A8、提携12/15。テキスト素材）。特典・料金は Muse が移動先で確認（2026-12-16） */
+export const DESTINY = {
+  url: "https://px.a8.net/svt/ejp?a8mat=4BIRAO+30CXNE+1SZG+TS3OI",
+  pixel: "https://www13.a8.net/0.gif?a8mat=4BIRAO+30CXNE+1SZG+TS3OI",
+  label: "電話占いデスティニーを見てみる",
+  checked: "2026年12月16日",
+};
+
 /** 本ごとの案内文（その本を読んだ人が次に知りたくなること） */
 export const AFF_NOTE: Record<string, string> = {
   kazu: "生まれ持った数の気質を、これからの仕事や恋の選択にどう生かすか。占い師に生年月日から、じかにみてもらう方法もあります。",

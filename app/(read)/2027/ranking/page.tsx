@@ -4,7 +4,7 @@ import type { Doc } from "@/lib/books";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Y_PATH } from "@/lib/y2027";
 import { R_PATH, R_PUBLISHED, rankings } from "@/lib/rank2027";
-import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
+import { Aff, AffTop, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { YLink, YSecs } from "@/components/Y2027";
 import { RankTables } from "@/components/Rank";
 import { RankMine } from "@/components/RankMine";
@@ -30,6 +30,7 @@ export default function RankPage() {
       <Orn />
       <p className="lead">{d.lead}</p>
       <RankMine rows={rows} />
+      <AffTop place="aff-rank-top" head="順位だけでは決められないことを、生年月日からじかにみてもらう" />
       <nav className="rank-nav" aria-label="ランキングの種類">
         <a href="#kyusei">九星</a>
         <a href="#seiza">12星座</a>
