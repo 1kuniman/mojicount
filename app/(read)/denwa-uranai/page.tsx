@@ -31,9 +31,9 @@ export default function DenwaHub() {
         <h2>知りたいことから読む</h2>
         <DenwaCards />
       </section>
+      <DenwaAlt />
       <Body doc={d} />
       <DenwaCalc />
-      <DenwaAlt />
       <Aff place="aff-guide" head="準備ができたら、話を聞いてもらう" note="聞きたいことをメモにまとめたら、ココナラ電話占いで、いま待機している占い師を探してみてください。" />
       <FaqBlock faq={d.faq} />
       <p className="note">この頁には広告が含まれます。料金や特典は{D_CHECKED}に確認したもので、変わることがあります。</p>

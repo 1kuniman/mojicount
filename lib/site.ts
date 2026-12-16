@@ -23,6 +23,15 @@ export const AFF = {
   },
 };
 
+/** 電話占いヴェルニ（A8、提携12/16。テキスト素材ID016）。料金・通話料はMuseが公式の料金案内で確認（2026-12-17）。
+    無料ポイント4,000円分は、移動先では金額の表示までは確認できず、A8のプログラム紹介文の記載による */
+export const VERNI = {
+  url: "https://px.a8.net/svt/ejp?a8mat=4BIRAO+3BO656+2H0Q+61RIA",
+  pixel: "https://www18.a8.net/0.gif?a8mat=4BIRAO+3BO656+2H0Q+61RIA",
+  label: "電話占いヴェルニで占い師を探す",
+  checked: "2026年12月17日",
+};
+
 /** 電話占いデスティニー（A8、提携12/15。テキスト素材）。特典・料金は Muse が移動先で確認（2026-12-16） */
 export const DESTINY = {
   url: "https://px.a8.net/svt/ejp?a8mat=4BIRAO+30CXNE+1SZG+TS3OI",

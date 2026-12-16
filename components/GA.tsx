@@ -3,9 +3,9 @@ import { GA_ID } from "@/lib/site";
 
 /**
  * GA4。拡張計測（離脱クリック）に加えて、広告リンクのクリックを aff_click として送る。
- * place: data-place（置き場所）、program: coconala_tel / coconala_mail / destiny / amazon
+ * place: data-place（置き場所）、program: coconala_tel / coconala_mail / verni / destiny / amazon
  */
-const CLICK = `document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href||"";var pr=/px\\.a8\\.net/.test(h)?(/30CXNE/.test(h)?"destiny":/2IHXI2/.test(h)?"coconala_mail":"coconala_tel"):/amazon\\.co\\.jp/.test(h)?"amazon":"";if(!pr||typeof gtag!=="function")return;var pl=a.getAttribute("data-place");if(!pl){var b=a.closest("[data-place]");pl=b?b.getAttribute("data-place"):"other"}gtag("event","aff_click",{place:pl,program:pr,page_path:location.pathname})},true);`;
+const CLICK = `document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href||"";var pr=/px\\.a8\\.net/.test(h)?(/3BO656/.test(h)?"verni":/30CXNE/.test(h)?"destiny":/2IHXI2/.test(h)?"coconala_mail":"coconala_tel"):/amazon\\.co\\.jp/.test(h)?"amazon":"";if(!pr||typeof gtag!=="function")return;var pl=a.getAttribute("data-place");if(!pl){var b=a.closest("[data-place]");pl=b?b.getAttribute("data-place"):"other"}gtag("event","aff_click",{place:pl,program:pr,page_path:location.pathname})},true);`;
 
 export function GA() {
   if (!GA_ID) return null;
