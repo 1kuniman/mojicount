@@ -56,6 +56,9 @@ export function LcMine({ rows }: { rows: LColor[] }) {
             ))}
           </p>
           <p className="kpme-sub">助けの色：{k.help.map((c) => c.n).join("・")}</p>
+          <p className="lcme-why">
+            {k.name}は2027年、{k.at}の{k.gua}（{k.mean}）に入ります。この宮の色から、財布に選ぶなら{cw(k.wallet)}。新しい財布は、九星気学の年が切り替わる立春（2月4日）から使い始めると、2027年の色として持てます。
+          </p>
           <a className="lcme-w" data-place="lcolor-me" href={amz(k.items[0].kw)} target="_blank" rel="sponsored noopener">
             2027年の財布は<b>{cw(k.wallet)}</b>
             <span>{cw(k.wallet)}の財布をAmazonで探す ›</span>

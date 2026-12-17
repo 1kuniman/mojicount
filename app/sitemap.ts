@@ -30,7 +30,7 @@ const SIG: Record<string, string> = {
   "tpl:rank": "2026-12-16", // 冒頭に短い案内
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
   "tpl:yaku": "2026-12-17", // 厄除けの品を一点に
-  "tpl:lcolor": LC_PUBLISHED, // 2027年のラッキーカラー
+  "tpl:lcolor": "2026-12-17", // 2027年のラッキーカラー（本命星ごとに財布を一点と理由）
   "tpl:tenchu": TC_PUBLISHED, // 2027年の天中殺
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
   "tpl:denwa": "2026-12-17", // ほかの電話占い（ヴェルニ主・デスティニー従）

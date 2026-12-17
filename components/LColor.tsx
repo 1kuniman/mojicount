@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ALL_LCOLOR, LC_PATH, YEAR_COLS, lcolor, type Col } from "@/lib/lcolor";
+import { ALL_LCOLOR, LC_PATH, YEAR_COLS, cw, lcolor, type Col } from "@/lib/lcolor";
 import { amz } from "@/lib/lucky";
 
 export function Swatches({ cols, big }: { cols: Col[]; big?: boolean }) {
@@ -41,18 +41,17 @@ export function LcTable() {
               <Swatches cols={k.main} />
               <span className="lc-l">助けの色<small>{k.helpElem}の色</small></span>
               <Swatches cols={k.help} />
-              <ul className="lc-it" data-place="lcolor">
-                {k.items.map((x) => (
-                  <li key={x.n}>
-                    <a href={amz(x.kw)} target="_blank" rel="sponsored noopener">{x.n}<span>Amazonで探す ›</span></a>
-                  </li>
-                ))}
-              </ul>
+              <div className="lc-one" data-place="lcolor">
+                <p className="lc-why">
+                  財布に選ぶなら<b>{cw(k.wallet)}</b>。{k.at}の{k.gua}の色から選びました。立春（2月4日）から使い始めると、2027年の色として持てます。
+                </p>
+                <a href={amz(k.items[0].kw)} target="_blank" rel="sponsored noopener">Amazonで「{cw(k.wallet)}の財布」を探す ›</a>
+              </div>
             </div>
           </li>
         ))}
       </ol>
-      <small className="lc-pr">PR・Amazonの検索結果に移動します</small>
+      <small className="lc-pr">PR・Amazonの検索結果に移動します。価格や在庫は移動先でご確認ください。</small>
     </section>
   );
 }
