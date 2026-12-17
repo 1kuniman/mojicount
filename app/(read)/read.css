@@ -538,3 +538,16 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .dalt .px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .dalt .dalt-d{margin:6px 0 0;font-size:11.5px;color:var(--ink-faint);text-align:center;line-height:1.6}
 .dalt .dalt-n{margin:12px 0 0;font-size:13px;color:var(--ink-soft)}
+
+/* ---------- ラッキーアイテム：一頁に一点 ---------- */
+.lucky1{position:relative;margin:44px 0 0;padding:26px 20px 16px;border:1px solid rgba(181,134,42,.7);border-radius:4px;background:linear-gradient(180deg,rgba(255,241,192,.55),rgba(232,200,112,.16));box-shadow:inset 0 0 0 3px rgba(255,250,236,.6);text-align:center}
+.lucky1>.pr{position:absolute;top:6px;right:8px;font-family:var(--hand);font-size:10px;color:var(--ink-faint);border:1px solid rgba(110,95,80,.35);border-radius:2px;padding:0 5px}
+.lucky1 .chap{margin:0 0 8px}
+.l1-n{margin:0;font-family:var(--display);font-size:1.45em;line-height:1.45;letter-spacing:.06em;color:var(--ink)}
+.l1-w{margin:10px 0 0;font-size:14px;line-height:1.95;color:var(--ink-soft);text-align:left}
+.l1-go{display:inline-block;margin:14px 0 0;padding:10px 20px;border-radius:999px;background:var(--ink);color:#f3e6c8;text-decoration:none;font-family:var(--display);font-size:14.5px;letter-spacing:.04em;line-height:1.5}
+.l1-go:hover{opacity:.85}
+.l1-pr{display:block;margin-top:8px;font-size:11.5px;color:var(--ink-faint)}
+.lucky1 .gofu-link{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:10px 14px;border-radius:999px;background:linear-gradient(180deg,#3a2414,#24150b);color:#f3e6c8;text-decoration:none;font-size:13px;line-height:1.6;text-align:left}
+.lucky1 .gofu-link .gs{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:var(--display);color:#3a1608;background:radial-gradient(circle at 35% 30%,#f6dc95,#c08a2c)}
+.lucky1 .gofu-link b{font-weight:400;color:#f3dc9a;margin:0 .2em}

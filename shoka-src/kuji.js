@@ -1,4 +1,4 @@
-/* ---------- 今夜のくじ：一日一回、本を一冊と運勢を引く ---------- */
+/* ---------- 今夜のくじ：本を一冊と運勢を引く（引けるのは一日一回。文面では入れ替わりを言わない） ---------- */
 const KUJI_RANKS=[
  {r:"大吉",w:14,cls:"hi",
   sou:["灯りがいちばん明るい夜。迷っていたことに、静かな答えが届きます。","追い風の一日。小さく始めたことほど、大きく育っていきます。","積み重ねてきたものが、今夜ひとつの形になります。"],
@@ -56,8 +56,8 @@ ${(typeof gofuTagHTML==="function"&&GOFU_READY)?gofuTagHTML():""}<p class="omibo
 let kujiOn=false;
 const kujiBtn=document.getElementById("kujibtn");
 function kujiLabel(){if(!kujiBtn)return;const done=!!(KUJI&&KUJI.d===kujiToday());kujiBtn.classList.toggle("done",done);kujiBtn.querySelector(".kj-ic").textContent=done?"本":"籤";
-  kujiBtn.querySelector("b").textContent=done?`本日の一冊　${BOOKS[KUJI.id].title}`:"迷ったら、今夜のくじを引く";
-  kujiBtn.querySelector("small").textContent=done?`${KUJI_RANKS[KUJI.ri].r}・押すとこの本がひらきます・毎日0時に新しいくじ`:"本が一冊と、今日の運勢と、今夜の護符がでます・毎日0時に引き直せます"}
+  kujiBtn.querySelector("b").textContent=done?`くじの一冊　${BOOKS[KUJI.id].title}`:"迷ったら、今夜のくじを引く";
+  kujiBtn.querySelector("small").textContent=done?`${KUJI_RANKS[KUJI.ri].r}・押すとこの本がひらきます`:"本が一冊と、いまの運勢と、あなたへの護符がでます"}
 function kujiOpen(id){choose(id)}
 if(kujiBtn){kujiLabel();kujiBtn.addEventListener("click",e=>{e.stopPropagation();if(busy||kujiOn||shelf.classList.contains("off"))return;
   if(KUJI&&KUJI.d===kujiToday()){kujiOpen(KUJI.id);return}const q=kujiDraw();kujiLabel();if(typeof gofuPaint==="function")gofuPaint();

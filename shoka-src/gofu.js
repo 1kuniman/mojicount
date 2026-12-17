@@ -55,20 +55,20 @@ ${gofuIcon(g)}<p class="gf-k">今夜の護符</p><h3 class="gf-n">${it.n}</h3><p
 <dl class="gf-dl"><div><dt>色</dt><dd style="${colStyle}">${g.c}</dd></div><div><dt>時</dt><dd>${GOFU_TIMES[g.h]}</dd></div></dl>
 <p class="gf-rite">${P.rite[g.r]}</p>${g.why?`<p class="gf-why">${g.why}</p>`:""}
 <a class="gf-go" href="${amz(it.kw)}" target="_blank" rel="sponsored noopener" data-place="gofu">この品をAmazonで探す ›</a><small class="gf-pr">PR・Amazonの検索結果に移動します</small>
-<p class="gf-left">今夜0時まで有効・<span class="gf-cd">${gofuLeft()}</span></p></div></div>`}
+<p class="gf-left">いま、あなたに届いた一枚です</p></div></div>`}
 /* ひらく */
 const gofuWrap=document.getElementById("gofu");let gofuT=null;
 function gofuOpen(from){if(!gofuWrap)return;const g=gofuGet();const fresh=!g.seen;
   gofuWrap.querySelector(".gfin").innerHTML=`<button type="button" class="exx gf-x" aria-label="とじる">×</button>${gofuCardHTML(g)}
-<p class="gf-meta">護符帳 <b>${gofuHave()}</b> / ${GOFU_ALL.length}　・　つづけて <b>${gStreak()}</b> 日目</p>
-<p class="gf-next">明日0時に、新しい護符が届きます。毎日ひとつずつ、護符帳に集まっていきます。</p>
+<p class="gf-meta">護符帳 <b>${gofuHave()}</b> / ${GOFU_ALL.length}</p>
+<p class="gf-next">この一枚は、いまのあなたに届いたものです。書かれた作法をひとつだけ、試してみてください。受けとった護符は、護符帳に残ります。</p>
 <button type="button" class="gf-cho">護符帳をひらく</button>`;
   gofuWrap.hidden=false;if(typeof sGa==="function")sGa("gofu_open",{from:from||"",tier:GOFU_TIERS[g.t].k});
   const card=gofuWrap.querySelector(".gf-card");
   if(fresh){const flip=()=>{if(card.classList.contains("open"))return;card.classList.add("open");if(typeof sfx==="function")sfx("pick");g.seen=true;try{localStorage.setItem(GOFU_KEY,JSON.stringify(g))}catch(e){}
       const m=gofuWrap.querySelector(".gf-meta");if(g.isNew&&m)setTimeout(()=>{m.innerHTML=`<span class="gf-new">新しい護符</span>護符帳 <b>${gofuHave()}</b> / ${GOFU_ALL.length}　・　つづけて <b>${gStreak()}</b> 日目`},700);gofuPaint()};
     card.addEventListener("click",flip);setTimeout(flip,reducedG()?0:1400)}
-  clearInterval(gofuT);gofuT=setInterval(()=>{const el=gofuWrap.querySelector(".gf-cd");if(el)el.textContent=gofuLeft();if(GOFU&&GOFU.d!==gDay()){gofuClose()}},30000)}
+  clearInterval(gofuT);gofuT=setInterval(()=>{if(GOFU&&GOFU.d!==gDay()){gofuClose()}},30000)}
 const reducedG=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function gofuClose(){if(gofuWrap)gofuWrap.hidden=true;clearInterval(gofuT)}
 if(gofuWrap)gofuWrap.addEventListener("click",e=>{e.stopPropagation();if(e.target===gofuWrap||(e.target.closest&&e.target.closest(".gf-x")))return gofuClose();
@@ -78,12 +78,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape")gofuClose()});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".gofutag");if(!t)return;e.preventDefault();e.stopPropagation();gofuOpen(t.dataset.from||"tag")},true);
 var gofuBtn=document.getElementById("gofubtn");
 function gofuPaint(){if(!GOFU_READY||!gofuBtn)return;const done=typeof KUJI!=="undefined"&&KUJI&&KUJI.d===gDay();gofuBtn.hidden=!done;if(!done)return;const g=gofuGet();
-  gofuBtn.className=`gofutag gofubtn gf-${GOFU_TIERS[g.t].k}${g.seen?" seen":""}`;gofuBtn.innerHTML=`<span class="gb-s">護</span><span class="gb-t"><b>${g.seen?gofuItem(g).n:"今夜の護符が届いています"}</b><small>${g.seen?`${GOFU_TIERS[g.t].n}・${gofuLeft()}`:"ふれて、ひらく"}</small></span>`}
+  gofuBtn.className=`gofutag gofubtn gf-${GOFU_TIERS[g.t].k}${g.seen?" seen":""}`;gofuBtn.innerHTML=`<span class="gb-s">護</span><span class="gb-t"><b>${g.seen?gofuItem(g).n:"あなたへの護符が届いています"}</b><small>${g.seen?`${GOFU_TIERS[g.t].n}の護符`:"ふれて、ひらく"}</small></span>`}
 /* くじの頁に添える札 */
-function gofuTagHTML(){if(!GOFU_READY)return"";const g=gofuGet(),T=GOFU_TIERS[g.t];return`<p class="omilk"><span>今夜の護符</span><button type="button" class="gofutag gf-mini gf-${T.k}" data-from="kuji">${g.seen?`${gofuItem(g).n}・${T.n}`:"ひらいて、受けとる"} ›</button></p>`}
+function gofuTagHTML(){if(!GOFU_READY)return"";const g=gofuGet(),T=GOFU_TIERS[g.t];return`<p class="omilk"><span>あなたへの護符</span><button type="button" class="gofutag gf-mini gf-${T.k}" data-from="kuji">${g.seen?`${gofuItem(g).n}・${T.n}`:"ひらいて、受けとる"} ›</button></p>`}
 /* 蔵書票の中の護符帳 */
 function gofuChoHTML(){if(!GOFU_READY)return"";const have=gofuHave();
-  return`<section class="gfcho" id="gofucho"><div class="exk">TALISMANS</div><h3>護符帳</h3><p class="exr"><b>${have} / ${GOFU_ALL.length}</b><span>毎晩0時に、新しい護符がひとつ届きます</span></p>
+  return`<section class="gfcho" id="gofucho"><div class="exk">TALISMANS</div><h3>護符帳</h3><p class="exr"><b>${have} / ${GOFU_ALL.length}</b><span>受けとった護符が、ここに集まります</span></p>
 <div class="gfg">${GOFU_ALL.map(x=>{const c=GOFUCHO[x.n];if(!c)return`<span class="gfi off" title="まだ届いていない護符"><i>${GOFU_POOL[x.p].cat}</i><b>？？？</b></span>`;const T=GOFU_TIERS[c.best];
   return`<a class="gfi gf-${T.k}" href="${amz(x.kw)}" target="_blank" rel="sponsored noopener" data-place="gofucho"><i>${GOFU_POOL[x.p].cat}</i><b>${x.n}</b><small>${T.n}${c.k>1?`・${c.k}回`:""}</small></a>`}).join("")}</div>
 <p class="exf">護符をおすと、Amazonの検索結果に移動します（PR）。</p></section>`}

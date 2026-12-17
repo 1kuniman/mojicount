@@ -3,7 +3,7 @@ import type { Book, Doc, Item } from "@/lib/books";
 import { BOOKS, bookPath, coverSrc, illSrc, itemPath, openHref } from "@/lib/books";
 import { AFF, SITE_URL } from "@/lib/site";
 import { COVER_META } from "@/lib/covers";
-import { amz, luckyFor, type Lucky } from "@/lib/lucky";
+import { amz, type Lucky } from "@/lib/lucky";
 
 /** 表紙の画像に、円の中の題字を重ねる */
 export function Cover({ book, width, className, eager }: { book: Book; width: number; className?: string; eager?: boolean }) {
@@ -185,29 +185,22 @@ export function AffTop({ head, place = "aff-top" }: { head: string; place?: stri
   );
 }
 
-export function LuckyItems({ book, item, lead, title }: { book: Book; item?: Item; lead?: Lucky; title?: string }) {
-  const items = luckyFor(book, item, lead);
-  if (!items.length) return null;
+/** ラッキーアイテムは一頁に一点。その頁の読みに結びつく品と、なぜその品かを添える（lib/luckyOne.ts） */
+export function LuckyOne({ item, title, place = "lucky-1" }: { item: Lucky | null; title: string; place?: string }) {
+  if (!item) return null;
   return (
-    <section className="lucky" data-place="lucky">
-      <p className="chap">{title ?? `${item ? `${item.label}の` : ""}ラッキーアイテム`}</p>
-      <ol>
-        {items.map((x, i) => (
-          <li key={x.n} className={i === 0 ? "top" : undefined}>
-            {i === 0 && <span className="tag">いちばんの品</span>}
-            <span className="n">{"一二三"[i]}</span>
-            <a href={amz(x.kw)} target="_blank" rel="sponsored noopener">
-              <b>{x.n}</b>
-              <span className="w">{x.why}</span>
-              <span className="go">Amazonで探す ›</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <small>PR・Amazonの検索結果に移動します</small>
+    <section className="lucky1" data-place={place}>
+      <small className="pr">PR</small>
+      <p className="chap">{title}</p>
+      <p className="l1-n">{item.n}</p>
+      <p className="l1-w">{item.why}</p>
+      <a className="l1-go" href={amz(item.kw)} target="_blank" rel="sponsored noopener">
+        Amazonで「{item.n}」を探す ›
+      </a>
+      <small className="l1-pr">Amazonの検索結果に移動します。価格や在庫は移動先でご確認ください。</small>
       <Link className="gofu-link" href="/">
         <span className="gs">護</span>
-        <span>毎晩0時、本棚のくじで<b>今夜の護符</b>が届きます ›</span>
+        <span>本棚のくじを引くと、<b>あなたへの護符</b>を一枚受けとれます ›</span>
       </Link>
     </section>
   );

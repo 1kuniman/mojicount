@@ -311,7 +311,7 @@ export function BirthCalc({ data, kind }: { data: MeData; kind: Kind }) {
   );
 }
 
-/** 帯の右端：今夜の護符（本棚のくじで毎晩0時に届く）。まだ受けとっていなければ光らせて、本棚へ呼ぶ */
+/** 帯の右端：護符（本棚のくじで受けとる）。まだ受けとっていなければ光らせて、本棚へ呼ぶ */
 function GofuChip() {
   const [st, setSt] = useState<{ got: boolean; n: number } | null>(null);
   useEffect(() => {

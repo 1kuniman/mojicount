@@ -29,7 +29,7 @@ const commits = (file) =>
     .reverse(); // 古い順
 
 const out = {};
-const SKIP = new Set(["data.json", "lucky.json", "lastmod.json"]);
+const SKIP = new Set(["data.json", "lucky.json", "lucky-one.json", "lastmod.json"]);
 for (const f of fs.readdirSync(path.join(root, "content")).filter((x) => x.endsWith(".json") && !SKIP.has(x))) {
   const rel = `content/${f}`;
   const last = {}; // key -> [json文字列, 日付]

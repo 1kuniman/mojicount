@@ -765,3 +765,15 @@ label.who{display:block}
 
 /* 跋：電話占いの手引きへの入口（低い画面では省く） */
 @container (max-height:520px){.afg{display:none}}
+/* ラッキーアイテム：結果ごとに一点 */
+.pg.lucky .l1{position:relative;padding:2cqh 4cqw 1.8cqh;border:1px solid rgba(181,134,42,.7);border-radius:4px;background:linear-gradient(180deg,rgba(255,241,192,.55),rgba(232,200,112,.18));text-align:center}
+.pg.lucky .l1 p{margin:0;text-align:center;text-indent:0}
+.pg.lucky .l1 .l1w{text-align:justify}
+.pg.lucky .l1n{font-family:var(--jp-display);font-size:clamp(18px,5.4cqw,26px);line-height:1.4;letter-spacing:.05em;color:var(--ink)}
+.pg.lucky .l1w{margin-top:1.3cqh;font-size:clamp(11px,2.85cqw,14px);line-height:1.75;color:var(--ink-soft);text-align:justify}
+.pg.lucky .l1go{display:inline-block;margin-top:1.8cqh;padding:.45em 1.2em;border-radius:999px;background:var(--ink);color:#f3e6c8;text-decoration:none;font-family:var(--jp-display);font-size:clamp(11.5px,3cqw,15px);letter-spacing:.03em;line-height:1.45}
+.pg.lucky .l1go:hover{opacity:.85}
+.pg.lucky .l1pr{margin-top:.9cqh;font-size:clamp(10px,2.3cqw,11.5px);line-height:1.5;color:var(--ink-soft)}
+@container (max-height:600px){.pg.lucky .l1w{line-height:1.6;margin-top:.8cqh}.pg.lucky .l1go{margin-top:1.1cqh}.pg.lucky .l1{padding:1.3cqh 3cqw 1.2cqh}}
+@container (max-height:520px){.pg.lucky .l1w{font-size:11px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.pg.lucky h2{margin:.4cqh 0 .8cqh}}
+@container (max-height:470px){.pg.lucky .l1w{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pg.lucky .l1go{margin-top:.8cqh;padding:.3em 1em}}

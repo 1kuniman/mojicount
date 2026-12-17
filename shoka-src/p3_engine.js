@@ -389,20 +389,12 @@ const ORDER=["kazu","en","meguri","tsuki","hoshi","yume","ishi","ki","iro","tama
 
 /* ================= deeper chapters (shoka-src/deep/*.json), paginated to fit a page ================= */
 let DKEY=null;
-/* ラッキーアイテム（Amazonの検索結果へのアソシエイトリンク）。結果ごと・日ごとに三つ */
+/* ラッキーアイテム（Amazonの検索結果へのアソシエイトリンク） */
 const amz=kw=>`https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}&tag=${LUCKY.tag}`;
-function luckyItemsFor(id,seed){const L=LUCKY,ord=L.order[id];if(!L.tag||!ord)return null;const h=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.codePointAt(0),16777619)>>>0;return x};const out=[];for(let i=0;out.length<3&&i<30;i++){const p=L.pool[ord[i%ord.length]];const it=p[h(seed+"|"+i)%p.length];if(!out.some(o=>o.n===it.n))out.push(it)}return out}
-function luckyItems(seed){const L=LUCKY,ord=L.order[cur];if(!L.tag||!ord||DKEY==null)return null;
-  const h=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.codePointAt(0),16777619)>>>0;return x};const out=[];
-  if(cur==="hana"){const a=Object.values(HANA).find(v=>v.k===DKEY);if(a)out.push({n:`${a.jp}の花束`,kw:`${a.jp} 花束 生花 ギフト`,why:"今夜選ばれた花を、そのまま贈りものに。"})}
-  if(cur==="kaori"){const a=Object.values(KAORI).find(v=>v.k===DKEY);if(a){const nm=a.jp.replace(/（.*/,"");out.push({n:`${nm}の精油`,kw:`${nm} 精油 エッセンシャルオイル`,why:"今夜選ばれた香りを、まず一本。10mlほどの小瓶から。"})}}
-  if(cur==="ishi"){const s=Object.values(STONES).find(v=>v.k===DKEY);if(s)out.push({n:`${s.jp}のブレスレット`,kw:`${s.jp} ブレスレット 天然石`,why:"あなたの守護石を、毎日身につけられる形で。"})}
-  if(cur==="iro"&&AURA[DKEY]){const c=AURA[DKEY].jp;out.push({n:`${c}色のハンカチ`,kw:`ハンカチ ${c}色`,why:`${c}のオーラを、手もとにそっと持ち歩いて。`})}
-  if(cur==="ki"&&KISEI[+DKEY])out.push(L.el[KISEI[+DKEY].el]);
-  for(let i=0;out.length<3&&i<30;i++){const p=L.pool[ord[i%ord.length]];const it=p[h(seed+"|"+i)%p.length];if(!out.some(o=>o.n===it.n))out.push(it)}
-  return out}
-function luckyPage(){if(shared)return null;const t=new Date();const items=luckyItems(`${cur}|${DKEY}|${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`);if(!items)return null;
-  return{rh:"ラッキーアイテム",type:"page",html:`<div class="pg lucky" data-place="book-lucky"><div class="chap">今夜のしるし</div><h2>ラッキーアイテム</h2><ol class="lk">${items.map((x,i)=>`<li${i===0?' class="lk1"':""}>${i===0?'<span class="lktop">今夜いちばんの品</span>':""}<span class="lkn">${kj(i+1)}</span><a href="${amz(x.kw)}" target="_blank" rel="sponsored noopener"><b>${x.n}</b><span class="lkw">${x.why}</span><span class="lkgo">Amazonで探す ›</span></a></li>`).join("")}</ol><p class="lknext">品は毎晩0時に入れ替わります。本棚のくじを引くと、今夜の護符も届きます。</p></div>`}}
+/* ラッキーアイテムは結果ごとに一点（content/lucky-one.json＝読みものの頁と同じ品）。日によって入れ替えない */
+function luckyPage(){if(shared)return null;const M=(typeof LUCKY1!=="undefined")&&LUCKY1[cur];if(!M||DKEY==null||!LUCKY.tag)return null;
+  const x=M[Array.isArray(DKEY)?String(DKEY[1]):String(DKEY)]||M._;if(!x)return null;
+  return{rh:"ラッキーアイテム",type:"page",html:`<div class="pg lucky" data-place="book-lucky-1"><div class="chap">あなたへのしるし</div><h2>ラッキーアイテム</h2><div class="l1"><p class="l1n">${x.n}</p><p class="l1w">${x.why}</p><a class="l1go" href="${amz(x.kw)}" target="_blank" rel="sponsored noopener">Amazonで「${x.n}」を探す ›</a><p class="l1pr">PR・Amazonの検索結果へ</p></div><p class="lknext">本棚のくじを引くと、あなたへの護符も一枚受けとれます。</p></div>`}}
 const KJN=n=>{const d="〇一二三四五六七八九";if(n<10)return d[n];if(n===10)return"十";return(n<20?"":d[Math.floor(n/10)])+"十"+(n%10?d[n%10]:"")};
 function deepSections(){const D=(typeof DEEP!=="undefined")&&DEEP[cur];if(!D||DKEY==null)return[];
   if(cur!=="tsuki")return D[DKEY]||[];

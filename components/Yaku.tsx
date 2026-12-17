@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HAPPO_YEARS, SEX_LABEL, YK_PATH, etoOf, wareki, yakuTable, type Sex } from "@/lib/yaku";
-import { amz, type Lucky } from "@/lib/lucky";
+import type { Lucky } from "@/lib/lucky";
+import { LuckyOne } from "@/components/Parts";
 
 /** 男女別の早見表 */
 export function YakuTables() {
@@ -46,32 +47,14 @@ export function HappoBox() {
   );
 }
 
-const YAKU_ITEMS: Lucky[] = [
-  { n: "うろこ柄の小物", kw: "うろこ柄 小物", why: "蛇や龍のうろこは、厄を落とすしるしとされる柄。" },
-  { n: "長いもの（ネックレス・マフラー）", kw: "ネックレス シンプル", why: "長いものを身につけると、長寿を願い厄をよけるといわれます。" },
-  { n: "七色のもの", kw: "七色 ブレスレット 天然石", why: "七色を身につけると、七難をよけるといわれる。" },
-];
-/** 厄除けにちなむ品（Amazon） */
+/** 厄除けにちなむ一品（Amazon）。ほかの品（長いもの・七色）は本文の節で紹介 */
+const YAKU_ONE: Lucky = {
+  n: "うろこ柄の小物",
+  kw: "うろこ柄 小物",
+  why: "うろこ柄は、蛇や龍が脱皮して生まれ変わる姿にちなみ、厄を落とすしるしとされてきた柄です。ハンカチやポーチなど、毎日持ち歩く小物なら無理なく取り入れられます。厄年を迎える家族や友人への、お守りがわりの贈りものにも。",
+};
 export function YakuItems() {
-  return (
-    <section className="lucky" data-place="yaku-item">
-      <p className="chap">厄年に身につけたいとされるもの</p>
-      <ol>
-        {YAKU_ITEMS.map((x, i) => (
-          <li key={x.n} className={i === 0 ? "top" : undefined}>
-            {i === 0 && <span className="tag">いちばんの品</span>}
-            <span className="n">{"一二三"[i]}</span>
-            <a href={amz(x.kw)} target="_blank" rel="sponsored noopener">
-              <b>{x.n}</b>
-              <span className="w">{x.why}</span>
-              <span className="go">Amazonで探す ›</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <small>PR・Amazonの検索結果に移動します</small>
-    </section>
-  );
+  return <LuckyOne item={YAKU_ONE} title="厄年に身につけたいとされるもの" place="yaku-item" />;
 }
 
 /** 干支の2027年の頁に出す：その干支で2027年に厄年の人 */

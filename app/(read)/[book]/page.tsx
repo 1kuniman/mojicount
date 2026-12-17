@@ -7,7 +7,8 @@ import { BirthCalc } from "@/components/Me";
 import { meData } from "@/lib/meData";
 
 const CALC: Record<string, "star" | "sign" | "py"> = { ki: "star", hoshi: "sign", meguri: "py" };
-import { Aff, Cover, Body, LuckyItems, Crumbs, FaqBlock, ItemCards, JsonLd, OpenBook, Orn, OtherBooks } from "@/components/Parts";
+import { oneFor } from "@/lib/luckyOne";
+import { Aff, Cover, Body, LuckyOne, Crumbs, FaqBlock, ItemCards, JsonLd, OpenBook, Orn, OtherBooks } from "@/components/Parts";
 
 const Y27: Record<string, { href: string; label: string }> = {
   ki: { href: "/2027/kyusei/", label: "九星気学 2027年の運勢と月ごとの暦を読む" },
@@ -62,7 +63,7 @@ export default function HubPage({ params }: { params: { book: string } }) {
       </section>
       <OpenBook book={b} />
       {hub && <FaqBlock faq={hub.faq} />}
-      <LuckyItems book={b} title={`${b.title}のラッキーアイテム`} />
+      <LuckyOne item={oneFor(b.id)} title={`${b.title}のラッキーアイテム`} />
       <Aff place="aff-hub" note={AFF_NOTE[b.id]} />
       <section className="shelf-h">
         <p className="chap">ほかの本</p>

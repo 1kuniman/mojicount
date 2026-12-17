@@ -15,7 +15,7 @@ export const JUP = [{ sign: 4, days: 206 }, { sign: 5, days: 159 }];
 export const ASPECT_W = (diff: number) => (diff === 0 ? 3 : diff === 4 || diff === 8 ? 2 : diff === 2 || diff === 10 || diff === 6 ? 1 : 0);
 /* 干支：未との関係の強さ */
 export const REL_SCORE: Record<string, number> = { 支合: 9, 三合: 8, 方合: 7, 土生金: 6, 比和: 5, 同じ支: 4, 木剋土: 3, 害: 2, 破: 1, 冲: 0 };
-const REL_WORD: Record<string, string> = {
+export const REL_WORD: Record<string, string> = {
   支合: "未と結びつく支合。縁がまとまりやすい", 三合: "未と三合。協力して物事が育ちやすい", 方合: "未と方合。同じ方向を向く仲間に恵まれやすい",
   土生金: "未の土から金が生まれる関係。支えを受けやすい", 比和: "未と同じ土の気。落ち着いて歩める", 同じ支: "生まれ年と同じ未。自分らしさが表に出る",
   木剋土: "寅の木が未の土を抑える関係。力を使う場面が多い", 害: "未と害。行き違いに気をつけたい", 破: "未と破。予定の崩れに備えたい", 冲: "未と冲。大きく動く変化の年",
