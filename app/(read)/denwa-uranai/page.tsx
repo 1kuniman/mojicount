@@ -5,6 +5,7 @@ import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { DenwaCards } from "@/components/Denwa";
 import { DenwaCalc } from "@/components/DenwaCalc";
 import { DenwaAlt } from "@/components/DenwaAlt";
+import { DenwaSummary } from "@/components/Mid";
 
 const d = dHub();
 const url = SITE_URL + D_PATH;
@@ -25,6 +26,7 @@ export default function DenwaHub() {
       <Orn />
       <p className="badge"><span>情報の確認日：{D_CHECKED}</span></p>
       <p className="lead">{d.lead}</p>
+      <DenwaSummary />
       <Aff place="aff-guide-top" head="ココナラ電話占いを見てみる" note="料金や待機中の占い師は、ココナラのページで確かめられます。登録は無料です。" />
       <section className="shelf-h" style={{ marginTop: 28 }}>
         <p className="chap">手引きの頁</p>

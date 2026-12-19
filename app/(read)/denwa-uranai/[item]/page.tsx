@@ -7,6 +7,7 @@ import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { YLink } from "@/components/Y2027";
 import { DenwaCards } from "@/components/Denwa";
 import { DenwaCalc } from "@/components/DenwaCalc";
+import { GuideMid } from "@/components/Mid";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,6 +32,13 @@ export function generateMetadata({ params }: { params: { item: string } }): Meta
   };
 }
 
+/** 中盤の小さな案内：置く章と文面（P1、2026-12-19） */
+const MID: Record<string, { h2: string; place: string; q: string; next: { href: string; label: string } }> = {
+  ryokin: { h2: "分数ごとの金額の早見表", place: "aff-guide-ryokin-mid", q: "予算と話す時間の見当がついたら、料金帯から占い師を選べるところで探してみる。", next: { href: "/denwa-uranai/junbi/", label: "話す前に、聞きたいことを一つに決めておく" } },
+  erabikata: { h2: "はじめての人におすすめの選び方", place: "aff-guide-erabikata-mid", q: "見るところがわかったら、料金帯と紹介文を見くらべながら、話しやすそうな一人を探してみる。", next: { href: "/denwa-uranai/ryokin/", label: "料金の早見表で、15分・30分の金額を先に確かめる" } },
+  junbi: { h2: "そのまま使えるメモのひな形", place: "aff-guide-junbi-mid", q: "メモが書けたら、そのメモに合いそうな占い師を探してみる。", next: { href: "/denwa-uranai/erabikata/", label: "占い師の選び方：はじめてでも迷わない見方" } },
+};
+
 export default function DenwaItem({ params }: { params: { item: string } }) {
   const f = find(params.item);
   if (!f) notFound();
@@ -45,7 +53,7 @@ export default function DenwaItem({ params }: { params: { item: string } }) {
       <p className="badge"><span>情報の確認日：{D_CHECKED}</span></p>
       <p className="lead">{d.lead}</p>
       {it.slug === "ryokin" && <DenwaCalc />}
-      <Body doc={d} />
+      <Body doc={d} add={MID[it.slug] ? [{ at: (h) => h === MID[it.slug].h2, node: <GuideMid place={MID[it.slug].place} q={MID[it.slug].q} next={MID[it.slug].next} /> }] : []} />
       <Aff place="aff-guide" head="準備ができたら、話を聞いてもらう" note="ココナラ電話占いで、いま待機している占い師や料金を確かめられます。登録は無料です。" />
       <FaqBlock faq={d.faq} />
       <section className="shelf-h">
