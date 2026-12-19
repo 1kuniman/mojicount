@@ -649,3 +649,50 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .dg-b2{background:var(--ink)}
 .dg-yen,.dg-n{margin-top:6px!important;font-size:12px!important;color:var(--ink-soft)}
 .dg-re{margin-top:8px;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
+/* ---------- PR-3：鑑定の流れをのぞく ---------- */
+.fnl-sc{margin-top:6px!important;font-size:12.5px!important}
+.fnl-sc a{color:var(--rubric);text-decoration:underline;text-underline-offset:3px}
+.scn{position:relative;margin:28px 0 0}
+.scn p{text-indent:0}
+.scn-lead{margin:6px 0 0;font-size:14px;line-height:1.9}
+.scn-lead2{margin:8px 0 0;font-size:13.5px;color:var(--ink-soft)}
+.scn-list{margin-top:10px;border:1px solid rgba(43,34,28,.16);border-radius:4px;background:rgba(255,250,236,.5)}
+.scn details{border-top:1px solid rgba(43,34,28,.12)}
+.scn details:first-child{border-top:0}
+.scn summary{position:relative;list-style:none;cursor:pointer;padding:11px 34px 11px 14px;font-family:var(--display);font-size:15px;line-height:1.6;color:var(--ink)}
+.scn summary::-webkit-details-marker{display:none}
+.scn summary::after{content:"＋";position:absolute;right:14px;top:11px;color:var(--ink-faint)}
+.scn details[open] summary{color:var(--rubric)}
+.scn details[open] summary::after{content:"－"}
+.scn-t{display:inline-block;margin-right:8px;padding:0 6px;border-radius:2px;background:var(--ink);color:#f3e6c8;font-family:var(--hand);font-size:11px;vertical-align:2px}
+.scn-b{padding:0 14px 14px}
+.scn-b p{margin:0}
+.scn-note{padding:6px 8px;border-radius:2px;background:rgba(43,34,28,.06);font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.scn-q{margin-top:10px!important;font-size:14.5px;line-height:1.8}
+.scn-q span,.scn-r span{display:block;font-size:11px;letter-spacing:.04em;color:var(--ink-soft)}
+.scn-steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:none}
+.scn-steps>li{position:relative;margin:0;padding:8px 0 8px 14px;border-left:2px solid rgba(147,49,31,.35)}
+.scn-steps>li+li{margin-top:4px}
+.scn-m{font-family:var(--display);font-size:14px;color:var(--rubric)}
+.scn-steps ul{margin:4px 0 0;padding-left:1.2em;font-size:13.5px;line-height:1.8}
+.scn-r{margin-top:6px!important;font-size:13.5px;line-height:1.8}
+.scn-s{margin-top:6px!important;font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.scn-memo{margin:6px 0 0;padding:8px 10px;border:1px dashed rgba(43,34,28,.3);border-radius:2px;background:#fffaf0}
+.scn-memo>div{font-size:13px;line-height:1.75}
+.scn-memo>div+div{margin-top:4px}
+.scn-memo dt{font-size:11.5px;color:var(--ink-soft)}
+
+.scn-memo dd{margin:0;min-width:0}
+.scn-fit{margin-top:6px!important;font-size:13px;line-height:1.8}
+.scn .ok,.scn .ng{display:inline-block;margin-right:6px;padding:0 6px;border-radius:2px;font-size:11px;line-height:1.7;vertical-align:1px}
+.scn .ok{background:rgba(70,100,70,.14);color:#3f5a3f}
+.scn .ng{background:rgba(147,49,31,.1);color:var(--rubric)}
+.scn-cta{position:relative;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(147,49,31,.4)}
+.scn-cta>.pr{position:absolute;top:8px;right:0;font-family:var(--hand);font-size:10px;color:var(--ink-faint);border:1px solid rgba(110,95,80,.35);border-radius:2px;padding:0 5px}
+.scn-a{padding-right:34px}
+.scn-a a{font-family:var(--display);font-size:14.5px;color:var(--rubric);text-decoration:underline;text-underline-offset:3px}
+.scn-n{margin-top:6px!important;font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.scn-g{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px!important;font-size:12.5px}
+.scn-g a{color:var(--ink-soft)}
+.scn .px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.scn details{scroll-margin-top:72px}
