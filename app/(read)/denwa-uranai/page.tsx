@@ -7,6 +7,7 @@ import { DenwaCalc } from "@/components/DenwaCalc";
 import { DenwaAlt } from "@/components/DenwaAlt";
 import { DenwaSummary } from "@/components/Mid";
 import { DiagMini } from "@/components/DiagMini";
+import { Scenes } from "@/components/Scenes";
 
 const d = dHub();
 const url = SITE_URL + D_PATH;
@@ -29,6 +30,7 @@ export default function DenwaHub() {
       <p className="lead">{d.lead}</p>
       <DenwaSummary />
       <DiagMini />
+      <Scenes />
       <Aff place="aff-guide-top" head="ココナラ電話占いを見てみる" note="料金や待機中の占い師は、ココナラのページで確かめられます。登録は無料です。" />
       <section className="shelf-h" style={{ marginTop: 28 }}>
         <p className="chap">手引きの頁</p>

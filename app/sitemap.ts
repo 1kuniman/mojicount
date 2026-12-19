@@ -27,13 +27,14 @@ const SIG: Record<string, string> = {
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
+  "tpl:kichi:lucky": "2026-12-19", // 吉日の頁のラッキーアイテムを一点に
   "tpl:rank": "2026-12-16", // 冒頭に短い案内
   "tpl:kippo": KP_PUBLISHED, // 2027年の吉方位と恵方
   "tpl:yaku": "2026-12-17", // 厄除けの品を一点に
   "tpl:lcolor": "2026-12-17", // 2027年のラッキーカラー（本命星ごとに財布を一点と理由）
   "tpl:tenchu": TC_PUBLISHED, // 2027年の天中殺
   "tpl:tools": "2026-12-10", // 書架の道具（文字数カウント・おしゃれ文字）
-  "tpl:denwa": "2026-12-19", // 選び方の要約・各頁の途中に小さな案内
+  "tpl:denwa": "2026-12-19", // 選び方の要約・各頁の途中に小さな案内・ミニ診断・鑑定の流れの作例
   "tpl:item": "2026-12-19", // FAQの後に小さな相談の案内
   "tpl:book": "2026-12-17", // ラッキーアイテムを一点に
   "tpl:y2027": "2026-12-15", // 天中殺への入り口
@@ -76,8 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u(YK_PATH, 0.9, latest("tpl:yaku", "y2027-yakudoshi.json:hub")),
     u(LC_PATH, 0.9, latest("tpl:lcolor", "y2027-lcolor.json:hub")),
     u(TC_PATH, 0.9, latest("tpl:tenchu", "y2027-tenchu.json:hub")),
-    u(K_PATH, 0.9, latest("tpl:kichi", "y2027-kichijitsu.json:hub")),
-    ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", `y2027-kichijitsu.json:items.${it.slug}`))),
+    u(K_PATH, 0.9, latest("tpl:kichi", "tpl:kichi:lucky", "y2027-kichijitsu.json:hub")),
+    ...K_ITEMS.map((it) => u(kPath(it), 0.8, latest("tpl:kichi", "tpl:kichi:lucky", `y2027-kichijitsu.json:items.${it.slug}`))),
     u(D_PATH, 0.8, latest("tpl:denwa", "denwa.json:hub")),
     ...D_ITEMS.map((it) => u(dPath(it), 0.6, latest("tpl:denwa", `denwa.json:items.${it.slug}`))),
     u("/count/", 0.4, latest("tpl:tools")),

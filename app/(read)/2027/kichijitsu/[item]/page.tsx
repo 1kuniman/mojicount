@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Y_PATH } from "@/lib/y2027";
 import { K_ITEMS, K_PATH, K_PUBLISHED, kDoc, kPath, kTagged } from "@/lib/kichi";
-import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
+import { Aff, Body, Crumbs, FaqBlock, JsonLd, LuckyOne, Orn } from "@/components/Parts";
+import { oneKichi } from "@/lib/luckyOne";
 import { YLink } from "@/components/Y2027";
-import { KichiCards, KichiItems } from "@/components/Kichi";
+import { KichiCards } from "@/components/Kichi";
 import { KichiNext } from "@/components/KichiNext";
 
 export const dynamicParams = false;
@@ -50,13 +51,13 @@ export default function KichiItemPage({ params }: { params: { item: string } }) 
       <p className="badge"><span>{it.sub}</span></p>
       <p className="lead">{d.lead}</p>
       <KichiNext days={kTagged()} />
-      {shop && <KichiItems items={it.lucky} title={it.slug === "saifu" ? "吉日に使い始める財布を探す" : "吉日の買いものに"} />}
+      {shop && <LuckyOne place="lucky" item={oneKichi(it.slug)} title={it.slug === "saifu" ? "吉日に使い始める財布を探す" : "吉日の買いものに"} />}
       <Body doc={d} />
       <Aff place="aff-2027" head={it.affHead} note={it.affNote} />
       <YLink href={`${K_PATH}#calendar`} label="2027年の吉日を、月ごとのカレンダーで見る" />
       {(it.slug === "saifu" || it.slug === "takarakuji") && <YLink href="/2027/lucky-color/" label="財布の色は、2027年のラッキーカラーで：本命星ごとの色" />}
       <FaqBlock faq={d.faq} />
-      {!shop && <KichiItems items={it.lucky} title="吉日に合わせて新調するなら" />}
+      {!shop && <LuckyOne place="lucky" item={oneKichi(it.slug)} title="吉日に合わせて新調するなら" />}
       <nav className="pn" aria-label="前後の項目">
         <Link href={kPath(prev)}>‹ {prev.label}</Link>
         <Link href={kPath(next)}>{next.label} ›</Link>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { VERNI } from "@/lib/site";
 import { D_PATH } from "@/lib/denwa";
-import { ASK_EX, CHIP, HOOK, type Hook, type Theme } from "@/lib/funnel";
+import { ASK_EX, CHIP, CHIP_SCENE, HOOK, type Hook, type Theme } from "@/lib/funnel";
 
 /* PR-2（2026-12-19）：読みの中身から、相談の聞き方へつなぐ導線。
    - 新しい導線は新しい place で分けて数える（funnel-result-verni / funnel-result-guide / funnel-junbi-cta）
@@ -25,6 +25,7 @@ export function ResultChips({ label, themes }: { label: string; themes: Theme[] 
               <p className="fnl-l">相談で聞くなら、こんな聞き方が向きます</p>
               <p>{CHIP[t].ask}</p>
               <p className="fnl-m">「{label}」と出たことも、はじめに伝えておくと話が早く進みます。</p>
+              <SceneLink t={t} />
             </div>
           </details>
         ))}
@@ -41,6 +42,19 @@ export function ResultChips({ label, themes }: { label: string; themes: Theme[] 
         </p>
       </div>
     </aside>
+  );
+}
+
+/** PR-3：チップの質問例の末尾から、手引きトップの作例（シーン）へ。対応が曖昧なテーマは手引きトップの冒頭へ */
+function SceneLink({ t }: { t: Theme }) {
+  const k = CHIP_SCENE[t];
+  const to = k ? `${D_PATH}#scene-${k}` : D_PATH;
+  return (
+    <p className="fnl-sc">
+      <Link data-place="funnel-result-scene" data-track="guide" data-to={to} href={to}>
+        {k ? "この聞き方で15分どう進むか見る" : "相談がどう進むかを、手引きで見る"}&nbsp;›
+      </Link>
+    </p>
   );
 }
 
