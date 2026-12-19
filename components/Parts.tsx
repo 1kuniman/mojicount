@@ -1,3 +1,4 @@
+import * as React from "react";
 import Link from "next/link";
 import type { Book, Doc, Item } from "@/lib/books";
 import { BOOKS, bookPath, coverSrc, illSrc, itemPath, openHref } from "@/lib/books";
@@ -63,24 +64,33 @@ export function OpenBook({ book, label }: { book: Book; label?: string }) {
 
 const KANJI = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
-export function Body({ doc }: { doc: Doc }) {
+/** 本文。add で、見出しが当てはまる章の後ろ（inside なら章の末尾）に要素を差しこめる。ids で章の見出しに id を付けられる */
+export type BodyAdd = { at: (h2: string) => boolean; node: React.ReactNode; inside?: boolean };
+export function Body({ doc, add = [], ids }: { doc: Doc; add?: BodyAdd[]; ids?: (h2: string) => string | undefined }) {
+  const used = new Set<number>();
+  const pick = (h2: string, inside: boolean) =>
+    add.map((a, k) => ({ a, k })).filter(({ a, k }) => !used.has(k) && !!a.inside === inside && a.at(h2)).map(({ a, k }) => { used.add(k); return <React.Fragment key={k}>{a.node}</React.Fragment>; });
   return (
     <article>
       {doc.sections.map((s, i) => (
-        <section key={i}>
-          <p className="chap">第{KANJI[i] || i + 1}章</p>
-          <h2>{s.h2}</h2>
-          {s.paras.map((p, j) => (
-            <p key={j} className={i === 0 && j === 0 ? "dc" : undefined}>{p}</p>
-          ))}
-          {s.list && s.list.length > 0 && (
-            <ul>
-              {s.list.map((l, j) => (
-                <li key={j}>{l}</li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <React.Fragment key={i}>
+          <section>
+            <p className="chap">第{KANJI[i] || i + 1}章</p>
+            <h2 id={ids?.(s.h2)}>{s.h2}</h2>
+            {s.paras.map((p, j) => (
+              <p key={j} className={i === 0 && j === 0 ? "dc" : undefined}>{p}</p>
+            ))}
+            {s.list && s.list.length > 0 && (
+              <ul>
+                {s.list.map((l, j) => (
+                  <li key={j}>{l}</li>
+                ))}
+              </ul>
+            )}
+            {pick(s.h2, true)}
+          </section>
+          {pick(s.h2, false)}
+        </React.Fragment>
       ))}
     </article>
   );
@@ -194,7 +204,7 @@ export function LuckyOne({ item, title, place = "lucky-1" }: { item: Lucky | nul
       <p className="chap">{title}</p>
       <p className="l1-n">{item.n}</p>
       <p className="l1-w">{item.why}</p>
-      <a className="l1-go" href={amz(item.kw)} target="_blank" rel="sponsored noopener">
+      <a className="l1-go" href={item.url ?? amz(item.kw)} data-place={item.place} target="_blank" rel="sponsored noopener">
         Amazonで「{item.n}」を探す ›
       </a>
       <small className="l1-pr">Amazonの検索結果に移動します。価格や在庫は移動先でご確認ください。</small>
