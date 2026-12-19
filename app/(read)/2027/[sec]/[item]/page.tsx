@@ -13,6 +13,7 @@ import { LcBadge } from "@/components/LColor";
 import { YakuEtoBadge } from "@/components/Yaku";
 import { KonDays } from "@/components/Kon";
 import { MidCta2027 } from "@/components/Mid";
+import { Hooks } from "@/components/Funnel";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -77,10 +78,10 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
         ids={(h) => (s.id === "kyusei" && /^結婚・転職・引っ越し/.test(h) ? "kekkon" : undefined)}
         add={
           s.id === "kyusei"
-            ? [{ at: (h) => /^結婚・転職・引っ越し/.test(h), node: <MidCta2027 q={`${name}の2027年、結婚や転職、引っ越しを決める時期で迷ったら。`} /> }]
+            ? [{ inside: true, at: (h) => /^結婚・転職・引っ越し/.test(h), node: <Hooks ks={["kekkon", "hikkoshi"]} /> }, { at: (h) => /^結婚・転職・引っ越し/.test(h), node: <MidCta2027 q={`${name}の2027年、結婚や転職、引っ越しを決める時期で迷ったら。`} /> }]
             : s.id === "eto"
-              ? [{ at: (h) => /^仕事・転職/.test(h), node: <MidCta2027 q={`${name}の2027年、仕事や転職の進め方で迷ったら。`} /> }]
-              : []
+              ? [{ inside: true, at: (h) => /^仕事・転職/.test(h), node: <Hooks ks={["tenshoku", "kinun"]} /> }, { at: (h) => /^仕事・転職/.test(h), node: <MidCta2027 q={`${name}の2027年、仕事や転職の進め方で迷ったら。`} /> }]
+              : [{ inside: true, at: (h) => /^恋愛と人間関係/.test(h), node: <Hooks ks={["renai"]} /> }]
         }
       />
       <Aff

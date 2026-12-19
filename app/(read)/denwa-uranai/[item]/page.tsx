@@ -8,6 +8,7 @@ import { YLink } from "@/components/Y2027";
 import { DenwaCards } from "@/components/Denwa";
 import { DenwaCalc } from "@/components/DenwaCalc";
 import { GuideMid } from "@/components/Mid";
+import { JunbiAsk } from "@/components/Funnel";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,7 +54,10 @@ export default function DenwaItem({ params }: { params: { item: string } }) {
       <p className="badge"><span>情報の確認日：{D_CHECKED}</span></p>
       <p className="lead">{d.lead}</p>
       {it.slug === "ryokin" && <DenwaCalc />}
-      <Body doc={d} add={MID[it.slug] ? [{ at: (h) => h === MID[it.slug].h2, node: <GuideMid place={MID[it.slug].place} q={MID[it.slug].q} next={MID[it.slug].next} /> }] : []} />
+      <Body doc={d} add={[
+          ...(MID[it.slug] ? [{ at: (h: string) => h === MID[it.slug].h2, node: <GuideMid place={MID[it.slug].place} q={MID[it.slug].q} next={MID[it.slug].next} /> }] : []),
+          ...(it.slug === "junbi" ? [{ at: (h: string) => h === "そのまま使えるメモのひな形", node: <JunbiAsk /> }] : []),
+        ]} />
       <Aff place="aff-guide" head="準備ができたら、話を聞いてもらう" note="ココナラ電話占いで、いま待機している占い師や料金を確かめられます。登録は無料です。" />
       <FaqBlock faq={d.faq} />
       <section className="shelf-h">
