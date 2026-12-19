@@ -2,6 +2,7 @@ import data from "@/content/data.json";
 import L from "@/content/lucky.json";
 import type { Lucky } from "@/lib/lucky";
 import { cw, lcolor } from "@/lib/lcolor";
+import { walletLink } from "@/lib/wallets";
 import { REL_WORD } from "@/lib/rank2027";
 import { ETO } from "@/lib/y2027";
 
@@ -140,9 +141,11 @@ export function one2027(secId: string, key?: string): Lucky | null {
   if (secId === "kyusei") {
     const k = lcolor(Number(key));
     const w = cw(k.wallet);
+    const link = walletLink(k.wallet, k.items[0].kw);
     return {
       n: `${w}の財布`,
       kw: k.items[0].kw,
+      ...(link.place ? { url: link.href, place: link.place } : {}),
       why: `${k.name}は2027年、${k.at}の${k.gua}（${k.mean}）に入ります。この宮の色は${k.main.map((c) => c.n).join("・")}で、財布に選ぶなら${w}。新しい財布は、九星気学の年が切り替わる立春（2月4日）から使い始めると、2027年の色として持てます。`,
     };
   }

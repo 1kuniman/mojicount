@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ALL_LCOLOR, LC_PATH, YEAR_COLS, cw, lcolor, type Col } from "@/lib/lcolor";
-import { amz } from "@/lib/lucky";
+import { walletLink } from "@/lib/wallets";
 
 export function Swatches({ cols, big }: { cols: Col[]; big?: boolean }) {
   return (
@@ -45,7 +45,10 @@ export function LcTable() {
                 <p className="lc-why">
                   財布に選ぶなら<b>{cw(k.wallet)}</b>。{k.at}の{k.gua}の色から選びました。立春（2月4日）から使い始めると、2027年の色として持てます。
                 </p>
-                <a href={amz(k.items[0].kw)} target="_blank" rel="sponsored noopener">Amazonで「{cw(k.wallet)}の財布」を探す ›</a>
+                {(() => {
+                  const l = walletLink(k.wallet, k.items[0].kw);
+                  return <a href={l.href} data-place={l.place ?? undefined} target="_blank" rel="sponsored noopener">Amazonで「{cw(k.wallet)}の財布」を{l.place ? "見る" : "探す"} ›</a>;
+                })()}
               </div>
             </div>
           </li>
