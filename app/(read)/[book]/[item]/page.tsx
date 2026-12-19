@@ -8,6 +8,7 @@ import { Mine } from "@/components/Me";
 import { KippoBadge } from "@/components/Kippo";
 import { LcBadge } from "@/components/LColor";
 import { oneFor } from "@/lib/luckyOne";
+import { ResultMid } from "@/components/Mid";
 import { Aff, Body, LuckyOne, Crumbs, FaqBlock, ItemCards, JsonLd, OpenBook, Orn, OtherBooks, Plate } from "@/components/Parts";
 
 export const dynamicParams = false;
@@ -62,13 +63,21 @@ export default function ItemPage({ params }: { params: { book: string; item: str
       {b.id === "hoshi" && <Mine kind="sign" k={String(i)} />}
       {b.id === "meguri" && <Mine kind="py" k={it.key} />}
       <p className="lead">{doc.lead}</p>
-      <Body doc={doc} />
+      <Body
+        doc={doc}
+        add={
+          b.id === "ki" && it.key === "4"
+            ? [{ inside: true, at: (h) => /結婚運/.test(h), node: <p className="to27"><Link data-place="to27-kekkon" data-track="guide" href="/2027/kyusei/shiroku-mokusei/#kekkon">四緑木星の2027年の結婚・転職・引っ越しの決めどきは、2027年版で詳しく読む ›</Link></p> }]
+            : []
+        }
+      />
       {b.id === "kaori" ? <LuckyOne item={oneFor(b.id, it.key, it.label)} title={`${it.label.replace(/（.*/, "")}の香りを試すなら`} /> : b.id === "hana" ? <LuckyOne item={oneFor(b.id, it.key, it.label)} title={`${it.label}を贈る・飾るなら`} /> : <Aff place="aff-item" note={AFF_NOTE[b.id]} />}
       {b.id === "ki" && <YLink href={`/2027/kyusei/${it.slug}/`} label={`${it.label}の2027年の運勢と月ごとの暦`} />}
       {b.id === "hoshi" && <YLink href={`/2027/seiza/${it.slug}/`} label={`${it.label}の2027年の運勢`} />}
       {b.id === "meguri" && <YLink href="/2027/suhi/" label="2027年のパーソナルイヤーを出して、一年を読む" />}
       <OpenBook book={b} label={b.id === "kaori" ? `${b.title}で、いまの香りを選ぶ` : b.id === "hana" ? `${b.title}で、気持ちに合う花を選ぶ` : b.id === "kokoro" ? `${b.title}で、いまの心のかたちをたしかめる` : `${b.title}で、あなたを占う`} />
       <FaqBlock faq={doc.faq} />
+      {b.id !== "kaori" && b.id !== "hana" && <ResultMid label={it.label} />}
       {b.id === "kaori" || b.id === "hana" ? <Aff place="aff-item" note={AFF_NOTE[b.id]} /> : <LuckyOne item={oneFor(b.id, it.key, it.label)} title={`${it.label}のラッキーアイテム`} />}
       <nav className="pn" aria-label="前後の項目">
         <Link href={itemPath(b, prev)}>‹ {prev.label}</Link>
