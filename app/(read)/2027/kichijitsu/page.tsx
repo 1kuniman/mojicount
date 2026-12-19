@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Y_PATH } from "@/lib/y2027";
-import { K_ITEMS, K_PATH, K_PUBLISHED, kHub, kTagged } from "@/lib/kichi";
-import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
+import { K_PATH, K_PUBLISHED, kHub, kTagged } from "@/lib/kichi";
+import { Aff, Body, Crumbs, FaqBlock, JsonLd, LuckyOne, Orn } from "@/components/Parts";
 import { YSecs } from "@/components/Y2027";
-import { KichiCal, KichiCards, KichiItems } from "@/components/Kichi";
+import { KichiCal, KichiCards } from "@/components/Kichi";
+import { oneKichi } from "@/lib/luckyOne";
 import { KichiNext } from "@/components/KichiNext";
 
 const d = kHub();
@@ -35,7 +36,7 @@ export default function KichiHub() {
       <Aff place="aff-2027" head="大切な日取りを、ひとりで決めきれないときは" note="入籍や開業、引っ越しの日取りは、生年月日もあわせて占い師にじかにみてもらう方法もあります。" />
       <Body doc={d} />
       <FaqBlock faq={d.faq} />
-      <KichiItems items={K_ITEMS[0].lucky} title="吉日に合わせて新調するなら" />
+      <LuckyOne place="lucky" item={oneKichi()} title="吉日に合わせて新調するなら" />
       <section className="shelf-h">
         <p className="chap">2027年の運勢</p>
         <h2>あなたの2027年を読む</h2>
