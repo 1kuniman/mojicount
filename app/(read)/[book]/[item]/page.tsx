@@ -9,6 +9,8 @@ import { KippoBadge } from "@/components/Kippo";
 import { LcBadge } from "@/components/LColor";
 import { oneFor } from "@/lib/luckyOne";
 import { ResultMid } from "@/components/Mid";
+import { ResultChips } from "@/components/Funnel";
+import { themesOf } from "@/lib/funnel";
 import { Aff, Body, LuckyOne, Crumbs, FaqBlock, ItemCards, JsonLd, OpenBook, Orn, OtherBooks, Plate } from "@/components/Parts";
 
 export const dynamicParams = false;
@@ -77,6 +79,7 @@ export default function ItemPage({ params }: { params: { book: string; item: str
       {b.id === "meguri" && <YLink href="/2027/suhi/" label="2027年のパーソナルイヤーを出して、一年を読む" />}
       <OpenBook book={b} label={b.id === "kaori" ? `${b.title}で、いまの香りを選ぶ` : b.id === "hana" ? `${b.title}で、気持ちに合う花を選ぶ` : b.id === "kokoro" ? `${b.title}で、いまの心のかたちをたしかめる` : `${b.title}で、あなたを占う`} />
       <FaqBlock faq={doc.faq} />
+      {b.id !== "kaori" && b.id !== "hana" && <ResultChips label={it.label} themes={themesOf(doc.sections.map((x) => x.h2))} />}
       {b.id !== "kaori" && b.id !== "hana" && <ResultMid label={it.label} />}
       {b.id === "kaori" || b.id === "hana" ? <Aff place="aff-item" note={AFF_NOTE[b.id]} /> : <LuckyOne item={oneFor(b.id, it.key, it.label)} title={`${it.label}のラッキーアイテム`} />}
       <nav className="pn" aria-label="前後の項目">
