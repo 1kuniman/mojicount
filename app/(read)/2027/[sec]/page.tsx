@@ -32,6 +32,14 @@ export function generateMetadata({ params }: { params: { sec: string } }): Metad
   };
 }
 
+/** 冒頭の短い案内の一文（カテゴリ別、決断の言葉を入れる） */
+const SEC_HEAD: Record<string, string> = {
+  kyusei: "九星気学で読んだ2027年の、結婚・転職・引っ越しの決めどきを、生年月日からじかにみてもらう",
+  seiza: "星占いで読んだ2027年の、恋と仕事の決めどきを、星の配置からじかにみてもらう",
+  eto: "干支で読んだ2027年の、仕事と人づきあいの決めどきを、生まれ年からじかにみてもらう",
+  suhi: "数秘術で読んだ2027年の、始めどき・切りかえどきを、生年月日からじかにみてもらう",
+};
+
 export default function YSecPage({ params }: { params: { sec: string } }) {
   const s = secBySlug(params.sec);
   const d = s && secDoc(s);
@@ -48,7 +56,7 @@ export default function YSecPage({ params }: { params: { sec: string } }) {
       <Plate book={b} />
       <p className="lead">{d.lead}</p>
       <BirthCalc data={meData()} kind={CALC[s.id]} />
-      <AffTop place="aff-2027sec-top" head={`${s.short}で読んだ2027年の決めどきを、占い師に生年月日からじかにみてもらう`} />
+      <AffTop place="aff-2027sec-top" head={SEC_HEAD[s.id] ?? `${s.short}で読んだ2027年の決めどきを、占い師に生年月日からじかにみてもらう`} />
       {s.id === "kyusei" && (
         <section className="shelf-h" style={{ marginTop: 28 }}>
           <p className="chap">2027年の年盤</p>

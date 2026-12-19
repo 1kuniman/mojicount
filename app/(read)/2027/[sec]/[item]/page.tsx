@@ -12,6 +12,7 @@ import { KippoBadge } from "@/components/Kippo";
 import { LcBadge } from "@/components/LColor";
 import { YakuEtoBadge } from "@/components/Yaku";
 import { KonDays } from "@/components/Kon";
+import { MidCta2027 } from "@/components/Mid";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,6 +40,13 @@ export function generateMetadata({ params }: { params: { sec: string; item: stri
   };
 }
 
+/** 冒頭の短い案内の一文（カテゴリ別、決断の言葉を入れる） */
+const TOP_HEAD: Record<string, (name: string) => string> = {
+  kyusei: (n) => `${n}の2027年、結婚・転職・引っ越しの決めどきを、生年月日からじかにみてもらう`,
+  seiza: (n) => `${n}の2027年、恋と仕事の決めどきを、星の配置からじかにみてもらう`,
+  eto: (n) => `${n}の2027年、仕事と転職の決めどきを、生まれ年からじかにみてもらう`,
+};
+
 export default function YItemPage({ params }: { params: { sec: string; item: string } }) {
   const f = find(params);
   if (!f) notFound();
@@ -63,8 +71,18 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       {s.id === "kyusei" && <KippoBadge star={+it.key} />}
       {s.id === "kyusei" && <LcBadge star={+it.key} />}
       <p className="lead">{d.lead}</p>
-      <AffTop place="aff-2027-top" head={`${name}の2027年の結婚・仕事の決めどきを、生年月日からじかにみてもらう`} />
-      <Body doc={d} />
+      <AffTop place="aff-2027-top" head={TOP_HEAD[s.id](name)} />
+      <Body
+        doc={d}
+        ids={(h) => (s.id === "kyusei" && /^結婚・転職・引っ越し/.test(h) ? "kekkon" : undefined)}
+        add={
+          s.id === "kyusei"
+            ? [{ at: (h) => /^結婚・転職・引っ越し/.test(h), node: <MidCta2027 q={`${name}の2027年、結婚や転職、引っ越しを決める時期で迷ったら。`} /> }]
+            : s.id === "eto"
+              ? [{ at: (h) => /^仕事・転職/.test(h), node: <MidCta2027 q={`${name}の2027年、仕事や転職の進め方で迷ったら。`} /> }]
+              : []
+        }
+      />
       <Aff
         place="aff-2027"
         head={`${name}の2027年、ひとりで決めきれないことは`}
@@ -81,6 +99,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       <Months months={d.months} title={`${name}の2027年、月ごとの過ごし方`} />
       <YLink href={it.evergreen} label={s.id === "eto" ? "九星気学でも、あなたの2027年を読む" : `${name}の性格・恋愛・仕事をくわしく読む`} />
       <OpenBook book={b} label={`${b.title}をひらいて、${s.id === "seiza" ? "あなたの星座" : "あなたの本命星と方位盤"}を読む`} />
+      {s.id === "seiza" && <MidCta2027 q={`${name}の2027年、恋や仕事の決めどきで迷ったら。`} />}
       <FaqBlock faq={d.faq} />
       <LuckyOne item={one2027(s.id, it.key)} title={`${name}の2027年のラッキーアイテム`} />
       <nav className="pn" aria-label="前後の項目">
