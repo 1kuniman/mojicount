@@ -23,7 +23,7 @@ const SIG: Record<string, string> = {
   "tpl:book:ki": "2026-11-22",
   "tpl:book:hoshi": "2026-11-22",
   "tpl:book:meguri": "2026-11-22",
-  "tpl:yitem": "2026-12-19", // 本文の途中に小さな相談の案内・冒頭の一文をカテゴリ別に
+  "tpl:yitem": "2026-12-30", // 九星の月別に2027年1月を追加（公開日に合わせて直す）
   "tpl:mokuroku": "2026-11-26", // 香りの書・心の書・花の書を追加
   "tpl:privacy": "2026-12-04", // 護符・護符帳の保存を追記
   "tpl:kichi": K_PUBLISHED, // 2027年の吉日カレンダー
