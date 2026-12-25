@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { SECS, bookOf, itemDoc, secBySlug, secPath, yItemPath, Y_PATH, Y_UPDATED, yOg } from "@/lib/y2027";
 import { one2027 } from "@/lib/luckyOne";
+import JAN from "@/content/jan2027.json";
 import { Aff, AffTop, Body, LuckyOne, Crumbs, FaqBlock, JsonLd, OpenBook, Orn, Plate } from "@/components/Parts";
 import { Months, YCards, YLink, YSecs } from "@/components/Y2027";
 import { Mine } from "@/components/Me";
@@ -59,6 +60,8 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
   const next = s.items[(i + 1) % s.items.length];
   const url = SITE_URL + yItemPath(s, it);
   const name = it.label.replace("の2027年", "");
+  // 九星と干支は立春で年が替わり、月ごとの章が2月から始まる。2027年1月（2026年の続き）を先頭に足す（星座はもとから1月がある）
+  const jan = s.id === "kyusei" || s.id === "eto" ? (JAN[s.id] as Record<string, string>)[it.key] : undefined;
   return (
     <main className="sheet">
       <Crumbs trail={[{ name: "宵の書架", href: "/" }, { name: "2027年の運勢", href: Y_PATH }, { name: s.title, href: secPath(s) }, { name: it.label }]} />
@@ -97,7 +100,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       />
       {s.id === "eto" && <YakuEtoBadge eto={it.key} />}
       {s.id === "kyusei" && <KonDays name={name} />}
-      <Months months={d.months} title={`${name}の2027年、月ごとの過ごし方`} />
+      <Months months={jan ? [{ m: JAN.m, t: jan }, ...d.months] : d.months} title={`${name}の2027年、月ごとの過ごし方`} />
       <YLink href={it.evergreen} label={s.id === "eto" ? "九星気学でも、あなたの2027年を読む" : `${name}の性格・恋愛・仕事をくわしく読む`} />
       <OpenBook book={b} label={`${b.title}をひらいて、${s.id === "seiza" ? "あなたの星座" : "あなたの本命星と方位盤"}を読む`} />
       {s.id === "seiza" && <MidCta2027 q={`${name}の2027年、恋や仕事の決めどきで迷ったら。`} />}
