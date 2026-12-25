@@ -8,6 +8,7 @@ import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { YLink, YSecs } from "@/components/Y2027";
 import { LcTable, YearColors } from "@/components/LColor";
 import { LcMine } from "@/components/LcMine";
+import { LaraColor } from "@/components/Partners";
 
 const d = (doc as unknown as { hub: Doc }).hub;
 const url = SITE_URL + LC_PATH;
@@ -33,6 +34,7 @@ export default function LColorPage() {
       <YLink href="/2027/kichijitsu/saifu/" label="財布を買う日・使い始める日：2027年の春財布と吉日" />
       <Aff place="aff-lcolor" head="2027年の金運を、じかにみてもらうなら" note="お金の流れや、仕事の変えどきは、九星気学を使う占い師に生年月日からじかに読んでもらうこともできます。" />
       <Body doc={d} />
+      <LaraColor />
       <FaqBlock faq={d.faq} />
       <YLink href="/2027/kippoui/" label="2027年の吉方位と恵方：本命星ごとの早見表" />
       <YLink href="/2027/yakudoshi/" label="2027年の厄年早見表：男女別の前厄・本厄・後厄" />

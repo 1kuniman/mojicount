@@ -62,7 +62,7 @@ export function AffView() {
                 return;
               }
               const place = a.closest("[data-place]")?.getAttribute("data-place") || "other";
-              const pr = program(a.href);
+              const pr = a.getAttribute("data-program") || program(a.href);
               const key = `${place}|${pr}`;
               const g = (window as any).gtag;
               if (sent.has(key) || typeof g !== "function") return;
@@ -76,7 +76,7 @@ export function AffView() {
       { threshold: 0.5 },
     );
     const scan = () =>
-      document.querySelectorAll<HTMLAnchorElement>('a[href*="px.a8.net"],a[href*="amazon.co.jp"]').forEach((a) => {
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="px.a8.net"],a[href*="amazon.co.jp"],a[data-program]').forEach((a) => {
         if (!watched.has(a)) {
           watched.add(a);
           io.observe(a);
