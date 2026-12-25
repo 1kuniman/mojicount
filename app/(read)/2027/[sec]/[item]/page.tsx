@@ -12,7 +12,7 @@ import { KippoBadge } from "@/components/Kippo";
 import { LcBadge } from "@/components/LColor";
 import { YakuEtoBadge } from "@/components/Yaku";
 import { KonDays } from "@/components/Kon";
-import { MidCta2027 } from "@/components/Mid";
+import { WhyCta2027 } from "@/components/Mid";
 import { Hooks } from "@/components/Funnel";
 
 export const dynamicParams = false;
@@ -78,9 +78,9 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
         ids={(h) => (s.id === "kyusei" && /^結婚・転職・引っ越し/.test(h) ? "kekkon" : undefined)}
         add={
           s.id === "kyusei"
-            ? [{ inside: true, at: (h) => /^結婚・転職・引っ越し/.test(h), node: <Hooks ks={["kekkon", "hikkoshi"]} /> }, { at: (h) => /^結婚・転職・引っ越し/.test(h), node: <MidCta2027 q={`${name}の2027年、結婚や転職、引っ越しを決める時期で迷ったら。`} /> }]
+            ? [{ inside: true, at: (h) => /^結婚・転職・引っ越し/.test(h), node: <Hooks ks={["kekkon", "hikkoshi"]} /> }, { at: (h) => /^結婚・転職・引っ越し/.test(h), node: <WhyCta2027 name={name} sec="kyusei" /> }]
             : s.id === "eto"
-              ? [{ inside: true, at: (h) => /^仕事・転職/.test(h), node: <Hooks ks={["tenshoku", "kinun"]} /> }, { at: (h) => /^仕事・転職/.test(h), node: <MidCta2027 q={`${name}の2027年、仕事や転職の進め方で迷ったら。`} /> }]
+              ? [{ inside: true, at: (h) => /^仕事・転職/.test(h), node: <Hooks ks={["tenshoku", "kinun"]} /> }, { at: (h) => /^仕事・転職/.test(h), node: <WhyCta2027 name={name} sec="eto" /> }]
               : [{ inside: true, at: (h) => /^恋愛と人間関係/.test(h), node: <Hooks ks={["renai"]} /> }]
         }
       />
@@ -100,7 +100,7 @@ export default function YItemPage({ params }: { params: { sec: string; item: str
       <Months months={d.months} title={`${name}の2027年、月ごとの過ごし方`} />
       <YLink href={it.evergreen} label={s.id === "eto" ? "九星気学でも、あなたの2027年を読む" : `${name}の性格・恋愛・仕事をくわしく読む`} />
       <OpenBook book={b} label={`${b.title}をひらいて、${s.id === "seiza" ? "あなたの星座" : "あなたの本命星と方位盤"}を読む`} />
-      {s.id === "seiza" && <MidCta2027 q={`${name}の2027年、恋や仕事の決めどきで迷ったら。`} />}
+      {s.id === "seiza" && <WhyCta2027 name={name} sec="seiza" />}
       <FaqBlock faq={d.faq} />
       <LuckyOne item={one2027(s.id, it.key)} title={`${name}の2027年のラッキーアイテム`} />
       <nav className="pn" aria-label="前後の項目">
