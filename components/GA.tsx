@@ -4,7 +4,7 @@ import { GA_ID } from "@/lib/site";
 /**
  * GA4。拡張計測（離脱クリック）に加えて、広告リンクのクリックを aff_click として送る。
  * place: data-place（置き場所）、program: coconala_tel / coconala_mail / verni / destiny / amazon
- * A8・Amazon 以外（VC・もしも）は、リンクの data-program をそのまま program に使う（lara / tomori / hoshiyomi、lib/partners.ts）
+ * A8・Amazon 以外（VC・もしも）は、リンクの data-program をそのまま program に使う（lara / tomori、lib/partners.ts）
  * 内部リンク（data-track="guide"）は aff_click ではなく guide_click（place・to・page_path）で送る
  * 結果頁の「気になる問い」（details[data-funnel-theme]）を開いたら funnel_open（theme・chip・page_path）
  * data-to があるリンクは、guide_click の to に data-to を使う（作例のシーンへのアンカーなど）
