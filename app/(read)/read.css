@@ -714,3 +714,4 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .starl p{margin:0 0 6px;text-indent:0;font-size:13.5px;color:var(--ink-soft)}
 .starl ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
 .starl a{display:grid;place-items:center;min-height:42px;border:1px solid rgba(147,49,31,.28);border-radius:4px;background:#fffaf0;color:var(--rubric);font-size:14px;text-decoration:none}
+.mc-row{margin-top:8px}
