@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { GA } from "@/components/GA";
+import { AffView } from "@/components/AffView";
 import { SITE_URL, SITE_NAME, SITE_DESC } from "@/lib/site";
 import { MyBar } from "@/components/Me";
 import { meData } from "@/lib/meData";
@@ -61,6 +62,7 @@ export default function ReadLayout({ children }: { children: React.ReactNode }) 
           <small className="amzn">Amazonのアソシエイトとして、宵の書架は適格販売により収入を得ています。</small>
         </footer>
         <GA />
+        <AffView />
       </body>
     </html>
   );
