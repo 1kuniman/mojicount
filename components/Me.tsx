@@ -8,6 +8,7 @@ import type { MeData, MeItem } from "@/lib/meData";
 import { LC_PATH, cw, lcolor } from "@/lib/lcolor";
 import { YK_PATH, yakuOf } from "@/lib/yaku";
 import { TC_PATH, tc2027, tcOf } from "@/lib/tenchu";
+import { MeLucky, MeMemo } from "@/components/MeMemo";
 
 /* 誕生日の「しおり」。この端末の中（localStorage）だけに保存し、サーバーには送らない */
 const KEY = "yoi-me";
@@ -187,7 +188,9 @@ export function MyYear({ data, children }: { data: MeData; children?: ReactNode 
             <a href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => ev("share_click", { to: "line" })}>LINEで送る</a>
             <button type="button" onClick={() => { try { navigator.clipboard.writeText(`${text} ${url}`); ev("share_click", { to: "copy" }); } catch {} }}>コピー</button>
           </p>
+          <MeMemo birth={`${b!.y}年${b!.m}月${b!.d}日`} star={star.label} starSub={star.sub} sign={sign.label} />
           {children}
+          <MeLucky star={r.star} />
         </>
       )}
     </section>

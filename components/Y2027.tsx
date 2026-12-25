@@ -117,3 +117,19 @@ export function YLink({ href, label }: { href: string; label: string }) {
     </p>
   );
 }
+
+/** /2027/ から、本命星ごとの2027年の頁へ直接行くリンク（見出しは足さない） */
+export function StarLinks() {
+  const k = SECS.find((s) => s.id === "kyusei");
+  if (!k) return null;
+  return (
+    <nav className="starl" aria-label="本命星ごとの2027年">
+      <p>本命星がわかっている人は、ここから</p>
+      <ul>
+        {k.items.map((it) => (
+          <li key={it.slug}><Link data-place="hub-star" data-track="guide" href={yItemPath(k, it)}>{it.label.replace("の2027年", "")}</Link></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
