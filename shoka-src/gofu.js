@@ -84,7 +84,7 @@ function gofuTagHTML(){if(!GOFU_READY)return"";const g=gofuGet(),T=GOFU_TIERS[g.
 /* 蔵書票の中の護符帳 */
 function gofuChoHTML(){if(!GOFU_READY)return"";const have=gofuHave();
   return`<section class="gfcho" id="gofucho"><div class="exk">TALISMANS</div><h3>護符帳</h3><p class="exr"><b>${have} / ${GOFU_ALL.length}</b><span>受けとった護符が、ここに集まります</span></p>
+<p class="exf"><b class="afpr">PR</b>・護符をおすと、Amazonの検索結果に移動します</p>
 <div class="gfg">${GOFU_ALL.map(x=>{const c=GOFUCHO[x.n];if(!c)return`<span class="gfi off" title="まだ届いていない護符"><i>${GOFU_POOL[x.p].cat}</i><b>？？？</b></span>`;const T=GOFU_TIERS[c.best];
-  return`<a class="gfi gf-${T.k}" href="${amz(x.kw)}" target="_blank" rel="sponsored noopener" data-place="gofucho"><i>${GOFU_POOL[x.p].cat}</i><b>${x.n}</b><small>${T.n}${c.k>1?`・${c.k}回`:""}</small></a>`}).join("")}</div>
-<p class="exf">護符をおすと、Amazonの検索結果に移動します（PR）。</p></section>`}
+  return`<a class="gfi gf-${T.k}" href="${amz(x.kw)}" target="_blank" rel="sponsored noopener" data-place="gofucho"><i>${GOFU_POOL[x.p].cat}</i><b>${x.n}</b><small>${T.n}${c.k>1?`・${c.k}回`:""}</small></a>`}).join("")}</div></section>`}
 GOFU_READY=true;gofuPaint();
