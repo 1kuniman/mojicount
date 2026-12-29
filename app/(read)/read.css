@@ -696,3 +696,21 @@ article li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:.6
 .scn-g a{color:var(--ink-soft)}
 .scn .px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .scn details{scroll-margin-top:72px}
+/* ---------- /2027/：結果から作る相談メモ・本命星ごとの頁へのリンク ---------- */
+.memo{margin:20px 0 0;padding:14px;border:1px solid rgba(43,34,28,.16);border-radius:4px;background:#fffaf0}
+.memo p{margin:0;text-indent:0}
+.memo-h{font-family:var(--display);font-size:16px;line-height:1.6}
+.memo .memo-p{margin-top:4px;font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+.memo-o{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.memo-o button,.memo-a button{font:inherit;font-size:13.5px;min-height:40px;padding:6px 14px;border:1px solid rgba(43,34,28,.3);border-radius:999px;background:#fffaf0;color:var(--ink);cursor:pointer}
+.memo-o button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f3e6c8}
+.memo-t{margin:10px 0 0;padding:10px 12px;border:1px dashed rgba(43,34,28,.3);border-radius:2px;background:#fff;font:inherit;font-size:13.5px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.memo .memo-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:12.5px;color:var(--ink-soft)}
+.memo .memo-g{margin-top:8px;font-size:14px}
+.memo-g a{color:var(--rubric);text-decoration:underline;text-underline-offset:3px}
+.memo>small{display:block;margin-top:8px;font-size:11.5px;color:var(--ink-faint)}
+.me .lucky1{margin-top:22px}
+.starl{margin:14px 0 0}
+.starl p{margin:0 0 6px;text-indent:0;font-size:13.5px;color:var(--ink-soft)}
+.starl ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.starl a{display:grid;place-items:center;min-height:42px;border:1px solid rgba(147,49,31,.28);border-radius:4px;background:#fffaf0;color:var(--rubric);font-size:14px;text-decoration:none}

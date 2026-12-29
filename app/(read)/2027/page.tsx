@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { topDoc, Y_PATH, Y_UPDATED, yOg } from "@/lib/y2027";
 import { Body, Crumbs, FaqBlock, JsonLd, Orn, Aff, AffTop } from "@/components/Parts";
-import { YLink, YSecs } from "@/components/Y2027";
+import { StarLinks, YLink, YSecs } from "@/components/Y2027";
 import { MyYear } from "@/components/Me";
 import { meData } from "@/lib/meData";
 
@@ -32,7 +32,7 @@ export default function Y2027Top() {
       <h1>{d.h1}</h1>
       <Orn />
       <MyYear data={meData()}>
-        <Aff place="aff-me" head="四つの占いを重ねて、もっと深く読むなら" note="生年月日を伝えて、占い師にあなたの2027年をじかにみてもらう方法もあります。結婚や転職の決めどきを相談する人が多い時期です。" />
+        <Aff place="aff-me" head="四つの占いを重ねて、もっと深く読むなら" note="生年月日と、いまの事情を伝えて、占い師にあなたの2027年をじかにみてもらう方法もあります。聞きたいことを一つ決めてから話すと、時間の上限も決めやすくなります。" />
       </MyYear>
       <YLink href="/2027/ranking/" label="2027年の運勢ランキング：九星・12星座・干支で、あなたは何位？" />
       <YLink href="/2027/kippoui/" label="2027年の吉方位と恵方：本命星ごとの早見表" />
@@ -44,6 +44,7 @@ export default function Y2027Top() {
         <p className="chap">四つの読みかた</p>
         <h2>どの占いで、2027年を読みますか</h2>
         <YSecs />
+        <StarLinks />
       </section>
       <AffTop place="aff-2027hub-top" head="2027年の結婚・仕事・引っ越しの決めどきを、生年月日からじかにみてもらう" />
       <Body doc={d} />
