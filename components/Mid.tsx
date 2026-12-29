@@ -10,21 +10,29 @@ import { D_PATH } from "@/lib/denwa";
 const VERNI_15 = "ヴェルニの鑑定料は占い師ごとに1分180〜600円（税込）なので、15分なら2,700〜9,000円です。";
 const PX = ({ src }: { src: string }) => <img className="px" src={src} width={1} height={1} alt="" />;
 
-/** 2027年の項目頁：決断の章の直後（星座はFAQの直前） */
-export function MidCta2027({ q }: { q: string }) {
+/** 2027年の項目頁：決断の章の直後（星座はFAQの直前）。
+    「この頁が何から読んでいて、何が入っていないか」を示して、相談で足せることを伝える（2026-12-26、aff-2027-mid から差し替え） */
+const BASIS = {
+  kyusei: { from: "生まれ年から出した本命星", not: "生まれた月日、いまの職場の条件、相手との事情", ask: "この年に決めるなら、先に何を確かめておくとよいか" },
+  seiza: { from: "生まれた月日から出した星座", not: "生まれた年と時刻、いまの仕事、相手との事情", ask: "自分から動くなら、いつごろ、どんな形がよいか" },
+  eto: { from: "生まれ年の干支", not: "生まれた月日、いまの職場の条件、相手との事情", ask: "いまの職場に残るなら何を整え、動くなら何月ごろがよいか" },
+} as const;
+export function WhyCta2027({ name, sec }: { name: string; sec: keyof typeof BASIS }) {
   if (!VERNI.url) return null;
+  const b = BASIS[sec];
   return (
     <aside className="midcta">
       <small className="pr">PR</small>
-      <p className="mc-q">{q}</p>
+      <p className="mc-q">この頁の読みは、{name}の人に共通の内容です。</p>
+      <p className="mc-n">読むもとにしたのは、{b.from}だけ。{b.not}は入っていません。占い師に相談するなら、そこを伝えて「{b.ask}」と聞けます。</p>
       <p className="mc-a">
-        <a data-place="aff-2027-mid-verni" href={VERNI.url} rel="sponsored noopener" target="_blank">電話占いヴェルニで、決めどきを相談する&nbsp;›</a>
+        <a data-place="why-2027-verni" href={VERNI.url} rel="sponsored noopener" target="_blank">自分の事情を伝えて、電話占いヴェルニで聞く&nbsp;›</a>
         <PX src={VERNI.pixel} />
       </p>
       <p className="mc-n">{VERNI_15}18歳未満の方は対象外です。</p>
       <p className="mc-s">
-        <Link data-place="aff-2027-mid-guide" data-track="guide" href={`${D_PATH}junbi/`}>相談の前に決めておく3つ（聞きたいこと・伝える背景・生年月日）&nbsp;›</Link>
-        <Link data-place="aff-2027-mid-guide" data-track="guide" href={D_PATH}>料金と選び方を先に読む&nbsp;›</Link>
+        <Link data-place="why-2027-guide" data-track="guide" href={`${D_PATH}junbi/`}>聞きたいことをメモにしてから決める&nbsp;›</Link>
+        <Link data-place="why-2027-guide" data-track="guide" href={D_PATH}>料金と選び方を先に読む&nbsp;›</Link>
       </p>
     </aside>
   );
