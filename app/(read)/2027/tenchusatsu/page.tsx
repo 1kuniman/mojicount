@@ -8,6 +8,7 @@ import { Aff, Body, Crumbs, FaqBlock, JsonLd, Orn } from "@/components/Parts";
 import { YLink, YSecs } from "@/components/Y2027";
 import { TcTable } from "@/components/Tenchu";
 import { TenchuCalc } from "@/components/TenchuCalc";
+import { TomoriBook } from "@/components/Partners";
 
 const d = (doc as unknown as { hub: Doc }).hub;
 const url = SITE_URL + TC_PATH;
@@ -36,6 +37,7 @@ export default function TenchuPage() {
       <TcTable />
       <Aff place="aff-tenchu" head="天中殺の年に動くか、ひとりで迷ったら" note="結婚や転職、引っ越しを天中殺に決めてよいかは、算命学を使う占い師に生年月日からじかにみてもらうこともできます。" />
       <Body doc={d} />
+      <TomoriBook />
       <FaqBlock faq={d.faq} />
       <YLink href="/2027/yakudoshi/" label="2027年の厄年早見表と八方塞がりの生まれ年" />
       <YLink href="/2027/kichijitsu/" label="天中殺の時期に動くなら、日取りは2027年の吉日カレンダーで" />
