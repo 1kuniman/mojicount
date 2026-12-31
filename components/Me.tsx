@@ -250,7 +250,8 @@ export function BirthCalc({ data, kind }: { data: MeData; kind: Kind }) {
     if (b) setEdit(false);
   }, [b]);
   const [chap, h2, cta] = KIND_TITLE[kind];
-  const now = NOW_YEAR();
+  // 2027年に入っても、左は2026年のまま（右の2027年と同じ札が2枚並ぶのを防ぐ。頁の見出しも「2026年と2027年」）
+  const now = Math.min(NOW_YEAR(), YEAR - 1);
   const r = b ? meOf(b, YEAR, now) : null;
   const it = r ? (kind === "star" ? data.star[String(r.star)] : kind === "sign" ? data.sign[r.sign] : kind === "eto" ? data.eto[r.eto] : data.py[String(r.py)]) : null;
   const itNow = r && kind === "py" ? data.py[String(r.pyNow)] : null;
