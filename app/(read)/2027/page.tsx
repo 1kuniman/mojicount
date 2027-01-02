@@ -39,6 +39,7 @@ export default function Y2027Top() {
       <YLink href="/2027/lucky-color/" label="2027年のラッキーカラー：あなたの色と財布の色" />
       <YLink href="/2027/yakudoshi/" label="2027年の厄年早見表：生まれ年で前厄・本厄・後厄がわかる" />
       <YLink href="/2027/tenchusatsu/" label="2027年の天中殺：生年月日で調べる、天中殺の年と月" />
+      <AffTop place="aff-2027hub-top" head="2027年の結婚・仕事・引っ越しの決めどきを、生年月日からじかにみてもらう" />
       <p className="lead">{d.lead}</p>
       <section className="shelf-h" style={{ marginTop: 28 }}>
         <p className="chap">四つの読みかた</p>
@@ -46,7 +47,6 @@ export default function Y2027Top() {
         <YSecs />
         <StarLinks />
       </section>
-      <AffTop place="aff-2027hub-top" head="2027年の結婚・仕事・引っ越しの決めどきを、生年月日からじかにみてもらう" />
       <Body doc={d} />
       <FaqBlock faq={d.faq} />
       <Aff place="aff-2027hub" />
